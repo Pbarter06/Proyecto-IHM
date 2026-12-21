@@ -23,6 +23,10 @@ QtObject {
     readonly property color manual:         "#1565C0"
     readonly property color manualFondo:    "#E3EEFB"
 
+    // Humedad del suelo 
+    readonly property color sueloSeco:      "#F2F8FA"
+    readonly property color sueloHumedo:    "#B9DCE6"
+
     // Curvas de la gráfica (un color y una leyenda por variable)
     readonly property var coloresSerie: ({
         "tCentro": "#6A1B9A", "tPerimetro": "#00838F", "tExterior": "#795548",
@@ -51,6 +55,13 @@ QtObject {
     // Utilidades
     function colorGravedad(g) { return g === 2 ? critico : (g === 1 ? aviso : borde) }
     function fondoGravedad(g) { return g === 2 ? criticoFondo : (g === 1 ? avisoFondo : tarjeta) }
+     // Fondo según la humedad del suelo
+    function fondoHumedad(v) {
+        var t = Math.max(0, Math.min(1, (v - 20) / 30))
+        return Qt.rgba(sueloSeco.r + (sueloHumedo.r - sueloSeco.r) * t,
+                       sueloSeco.g + (sueloHumedo.g - sueloSeco.g) * t,
+                       sueloSeco.b + (sueloHumedo.b - sueloSeco.b) * t, 1)
+    }
     // 7.8 -> "7,8"; NaN -> "Sin señal"
     function num(v, decimales) {
         if (v === undefined || v === null || isNaN(v)) return "Sin señal"

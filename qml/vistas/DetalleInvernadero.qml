@@ -47,8 +47,8 @@ Item {
 
                 //Clima por zona -------------------
                 ColumnLayout {
-                    Layout.preferredWidth: 230
-                    Layout.fillWidth: false
+                    Layout.preferredWidth: esPC ? 300 : 230
+                    Layout.fillWidth: true
                     Layout.fillHeight: true
                     spacing: Estilo.separacion
                     Text { text: "Clima"; font.pixelSize: Estilo.fuenteEtiqueta; font.weight: Font.DemiBold; color: Estilo.texto2 }
@@ -69,13 +69,13 @@ Item {
                                 anchors.left: parent.left; anchors.leftMargin: 14
                                 anchors.verticalCenter: parent.verticalCenter
                                 spacing: 0
-                                Text { text: modelData.n; font.pixelSize: Estilo.fuenteEtiqueta; font.weight: Font.DemiBold; color: Estilo.texto2 }
+                                Text { text: modelData.n; font.pixelSize: esPC ? 26 : Estilo.fuenteEtiqueta; font.weight: Font.DemiBold; color: Estilo.texto2 }
                                 Text {
                                     text: Estilo.valido(modelData.t) ? Estilo.num(modelData.t) + " °C" : "Sin señal"
-                                    font.pixelSize: 40; font.weight: Font.Bold
+                                    font.pixelSize: esPC ? 64 : 40; font.weight: Font.Bold
                                     color: Estilo.valido(modelData.t) ? Estilo.texto : Estilo.sinDatos
                                 }
-                                Text { text: "Humedad " + Estilo.num(modelData.h, 0) + " %"; font.pixelSize: Estilo.fuenteEtiqueta; color: Estilo.texto2 }
+                                Text { text: "Humedad " + Estilo.num(modelData.h, 0) + " %"; font.pixelSize: esPC ? 26 : Estilo.fuenteEtiqueta; color: Estilo.texto2 }
                             }
                         }
                     }
@@ -83,13 +83,13 @@ Item {
 
                 //Humedad del suelo -----------------------------------------
                 ColumnLayout {
-                    Layout.preferredWidth: 280
-                    Layout.fillWidth: false
+                    Layout.preferredWidth: esPC ? 360 : 280
+                    Layout.fillWidth: true
                     Layout.fillHeight: true
                     spacing: Estilo.separacion
                     Text { text: "Humedad del suelo"; font.pixelSize: Estilo.fuenteEtiqueta; font.weight: Font.DemiBold; color: Estilo.texto2 }
 
-                    //Sectores 
+                    //Sectores
                     Rectangle {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
@@ -114,16 +114,18 @@ Item {
                                     Layout.fillHeight: true
                                     Layout.preferredWidth: 1
                                     radius: 8
-                                    color: Estilo.fondo
+                                    color: ok ? Estilo.fondoHumedad(modelData) : Estilo.sinDatosFondo
+                                    border.width: ok ? 0 : 1
+                                    border.color: Estilo.sinDatos
                                     Column {
                                         anchors.centerIn: parent
                                         spacing: 2
-                                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: "Sector " + (index + 1); font.pixelSize: Estilo.fuenteMinima; color: Estilo.texto2 }
+                                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: "Sector " + (index + 1); font.pixelSize: esPC ? 24 : Estilo.fuenteMinima; color: Estilo.texto2 }
                                         Text {
                                             anchors.horizontalCenter: parent.horizontalCenter
                                             visible: ok
                                             text: Estilo.num(modelData, 0) + " %"
-                                            font.pixelSize: 28; font.weight: Font.Bold
+                                            font.pixelSize: esPC ? 44 : 28; font.weight: Font.Bold
                                             color: Estilo.texto
                                         }
                                         IconoEstado { anchors.horizontalCenter: parent.horizontalCenter; visible: !ok; estado: "sinDatos" }
@@ -144,6 +146,7 @@ Item {
 
                 // Equipos ----------------------------------------------------------------------
                 ColumnLayout {
+                    Layout.preferredWidth: esPC ? 360 : 450
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     spacing: Estilo.separacion
@@ -153,6 +156,7 @@ Item {
                         FilaPulsable {
                             required property var modelData
                             Layout.fillWidth: true
+                            Layout.fillHeight: true
                             // En Manual el equipo controlado destaca
                             colorFondo: modelData.manual ? Estilo.manualFondo : Estilo.tarjeta
                             colorBorde: modelData.manual ? Estilo.manual : Estilo.borde
@@ -161,12 +165,12 @@ Item {
                             ColumnLayout {
                                 Layout.fillWidth: true
                                 spacing: 0
-                                Text { text: modelData.nombre; font.pixelSize: Estilo.fuenteFila; font.weight: Font.DemiBold; color: Estilo.texto }
+                                Text { text: modelData.nombre; font.pixelSize: esPC ? 26 : Estilo.fuenteFila; font.weight: Font.DemiBold; color: Estilo.texto }
                                 Text {
                                     Layout.fillWidth: true
                                     text: modelData.resumen
                                     elide: Text.ElideRight
-                                    font.pixelSize: Estilo.fuenteMinima
+                                    font.pixelSize: esPC ? 22 : Estilo.fuenteMinima
                                     color: modelData.actuador === 3 && modelData.orden === 1 && modelData.real === 0
                                            ? Estilo.critico : Estilo.texto2
                                 }
@@ -185,7 +189,6 @@ Item {
                             }
                         }
                     }
-                    Item { Layout.fillHeight: true }
                 }
             }
         }

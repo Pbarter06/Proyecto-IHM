@@ -110,7 +110,7 @@ Rectangle {
                     Layout.fillWidth: true
                     implicitHeight: 64
                     radius: 10
-                    color: ok ? Estilo.fondo : Estilo.sinDatosFondo
+                    color: ok ? Estilo.fondoHumedad(modelData) : Estilo.sinDatosFondo
                     Column {
                         anchors.centerIn: parent
                         Text { anchors.horizontalCenter: parent.horizontalCenter; text: "Sector " + (index + 1); font.pixelSize: Estilo.fuenteMinima; color: Estilo.texto2 }
