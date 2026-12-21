@@ -386,9 +386,9 @@ void Supervisor::actualizarResumenes()
             r.mensaje = a.tipo == AlarmaModel::Helada ? a.titulo + ": " + a.valor : a.titulo;
             const int resto = activas.size() - 1;
             if (resto == 1)
-                r.mensaje += " y 1 aviso más";
+                r.mensaje += " y 1 alarma más";
             else if (resto > 1)
-                r.mensaje += QStringLiteral(" y %1 avisos más").arg(resto);
+                r.mensaje += QStringLiteral(" y %1 alarmas más").arg(resto);
         }
         m_invernaderos.actualizar(i, r);
     }

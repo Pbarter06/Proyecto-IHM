@@ -6,7 +6,8 @@
 
 Simulador::Simulador(QObject *parent) : QObject(parent)
 {
-    m_hora = QDateTime(QDate(2026, 12, 14), QTime(7, 25));
+    m_hora = QDateTime(QDate(2026, 12, 14), QTime(7, 25)); //Fecha simulada
+    // m_hora = QDateTime(QDate::currentDate().addDays(-1), QTime(7, 25)); //Fecha actual
 
     const double perdidas[NumInvernaderos] = {0.0, 0.8, 0.4};
     const double suelos[NumInvernaderos][NumSectores] = {

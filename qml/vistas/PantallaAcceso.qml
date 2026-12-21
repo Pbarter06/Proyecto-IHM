@@ -34,9 +34,28 @@ Rectangle {
     // Absorbe los toques para que no lleguen a la vista de debajo
     MouseArea { anchors.fill: parent }
 
+    // Imagen de fondo
+    Image {
+        anchors.fill: parent
+        source: "qrc:/imagenes/fondo_acceso.jpg"
+        fillMode: Image.PreserveAspectCrop
+        asynchronous: true
+    }
+    Rectangle { anchors.fill: parent; color: Estilo.fondo; opacity: 0.35 }
+
+    // Panel liso: el texto nunca queda directamente sobre la imagen
+    Rectangle {
+        anchors.fill: contenido
+        anchors.margins: -24
+        radius: Estilo.radio
+        color: Estilo.fondo
+        border.color: Estilo.borde
+    }
+
     ColumnLayout {
+        id: contenido
         anchors.centerIn: parent
-        width: Math.min(parent.width - 2 * Estilo.margen, 900)
+        width: Math.min(parent.width - 2 * Estilo.margen - 48, 900)
         spacing: 12
 
         Text {

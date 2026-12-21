@@ -14,6 +14,7 @@
         <file>qml/componentes/GraficaTendencias.qml</file>
         <file>qml/componentes/IconoEstado.qml</file>
         <file>qml/componentes/IconoNav.qml</file>
+        <file>qml/componentes/IconoCultivo.qml</file>
         <file>qml/componentes/SelectorIHM.qml</file>
         <file>qml/componentes/Stepper.qml</file>
         <file>qml/componentes/TarjetaInvernadero.qml</file>
@@ -29,5 +30,6 @@
         <file>qml/vistas/PantallaAcceso.qml</file>
         <file>qml/vistas/Programacion.qml</file>
         <file>sonidos/alarma.wav</file>
+        <file>imagenes/fondo_acceso.jpg</file>
     </qresource>
 </RCC>

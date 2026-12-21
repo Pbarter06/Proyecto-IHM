@@ -90,42 +90,53 @@ Item {
                     Layout.fillHeight: true
                     spacing: Estilo.separacion
                     Text { text: "Humedad del suelo"; font.pixelSize: Estilo.fuenteEtiqueta; font.weight: Font.DemiBold; color: Estilo.texto2 }
-                    GridLayout {
+
+                    //Sectores 
+                    Rectangle {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
-                        columns: 2
-                        rowSpacing: Estilo.separacion
-                        columnSpacing: Estilo.separacion
-                        Repeater {
-                            model: vista.d.suelo || []
-                            Rectangle {
-                                required property var modelData
-                                required property int index
-                                readonly property bool ok: Estilo.valido(modelData)
-                                readonly property bool bajo: ok && modelData < ((vista.d.sueloMinimo || [])[index] || 0)
-                                readonly property bool regando: (vista.d.regando || [])[index] === true
-                                Layout.fillWidth: true
-                                Layout.fillHeight: true
-                                radius: Estilo.radio
-                                color: ok ? Estilo.tarjeta : Estilo.sinDatosFondo
-                                border.color: Estilo.borde
-                                Column {
-                                    anchors.left: parent.left; anchors.leftMargin: 12
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    spacing: 2
-                                    Text { text: "Sector " + (index + 1); font.pixelSize: Estilo.fuenteEtiqueta; color: Estilo.texto2 }
-                                    Text {
-                                        visible: ok
-                                        text: Estilo.num(modelData, 0) + " %"
-                                        font.pixelSize: Estilo.fuenteValor; font.weight: Font.Bold
-                                        color: Estilo.texto
-                                    }
-                                    ChipEstado { visible: !ok; estado: "sinDatos"; texto: "Sin señal" }
-                                    Text {
-                                        visible: ok && (regando || bajo)
-                                        text: regando ? "Regando" : "Bajo el mínimo"
-                                        font.pixelSize: Estilo.fuenteMinima
-                                        color: Estilo.texto2
+                        radius: Estilo.radio
+                        color: Estilo.tarjeta
+                        border.color: Estilo.borde
+                        GridLayout {
+                            anchors.fill: parent
+                            anchors.margins: 10
+                            columns: 2
+                            rowSpacing: Estilo.separacion
+                            columnSpacing: Estilo.separacion
+                            Repeater {
+                                model: vista.d.suelo || []
+                                Rectangle {
+                                    required property var modelData
+                                    required property int index
+                                    readonly property bool ok: Estilo.valido(modelData)
+                                    readonly property bool bajo: ok && modelData < ((vista.d.sueloMinimo || [])[index] || 0)
+                                    readonly property bool regando: (vista.d.regando || [])[index] === true
+                                    Layout.fillWidth: true
+                                    Layout.fillHeight: true
+                                    Layout.preferredWidth: 1
+                                    radius: 8
+                                    color: Estilo.fondo
+                                    Column {
+                                        anchors.centerIn: parent
+                                        spacing: 2
+                                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: "Sector " + (index + 1); font.pixelSize: Estilo.fuenteMinima; color: Estilo.texto2 }
+                                        Text {
+                                            anchors.horizontalCenter: parent.horizontalCenter
+                                            visible: ok
+                                            text: Estilo.num(modelData, 0) + " %"
+                                            font.pixelSize: 28; font.weight: Font.Bold
+                                            color: Estilo.texto
+                                        }
+                                        IconoEstado { anchors.horizontalCenter: parent.horizontalCenter; visible: !ok; estado: "sinDatos" }
+                                        Text { anchors.horizontalCenter: parent.horizontalCenter; visible: !ok; text: "Sin señal"; font.pixelSize: Estilo.fuenteMinima; font.weight: Font.DemiBold; color: Estilo.texto2 }
+                                        Text {
+                                            anchors.horizontalCenter: parent.horizontalCenter
+                                            visible: ok && (regando || bajo)
+                                            text: regando ? "Regando" : "Bajo mínimo"
+                                            font.pixelSize: Estilo.fuenteMinima
+                                            color: Estilo.texto2
+                                        }
                                     }
                                 }
                             }

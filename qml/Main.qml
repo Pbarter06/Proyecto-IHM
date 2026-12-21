@@ -46,6 +46,7 @@ ApplicationWindow {
     ColumnLayout {
         anchors.fill: parent
         spacing: 0
+        enabled: supervisor.usuario !== "" 
 
         // Barra superior del PC
         Rectangle {

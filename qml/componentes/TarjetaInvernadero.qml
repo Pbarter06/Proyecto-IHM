@@ -33,6 +33,12 @@ Rectangle {
 
         RowLayout {
             Layout.fillWidth: true
+            spacing: 12
+            IconoCultivo {
+                cultivo: tarjeta.cultivo
+                implicitWidth: tarjeta.completa ? 48 : 40
+                implicitHeight: implicitWidth
+            }
             ColumnLayout {
                 spacing: 0
                 Layout.fillWidth: true
