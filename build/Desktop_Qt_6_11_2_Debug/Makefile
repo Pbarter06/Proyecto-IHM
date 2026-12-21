@@ -904,6 +904,7 @@ qrc_qml.cpp: ../../qml.qrc \
 		../../qml/componentes/IconoNav.qml \
 		../../qml/componentes/ChipEstado.qml \
 		../../qml/componentes/Estilo.qml \
+		../../qml/componentes/IconoCultivo.qml \
 		../../qml/vistas/Historicos.qml \
 		../../qml/vistas/PantallaAcceso.qml \
 		../../qml/vistas/Plantillas.qml \
@@ -913,7 +914,8 @@ qrc_qml.cpp: ../../qml.qrc \
 		../../qml/vistas/HistoricosProgramacion.qml \
 		../../qml/vistas/DetalleAlarma.qml \
 		../../qml/vistas/PanelPrincipal.qml \
-		../../qml/vistas/Programacion.qml
+		../../qml/vistas/Programacion.qml \
+		../../imagenes/fondo_acceso.jpg
 	/home/paula/Qt/6.11.2/gcc_64/libexec/rcc -name qml ../../qml.qrc -o qrc_qml.cpp
 
 compiler_moc_predefs_make_all: moc_predefs.h
