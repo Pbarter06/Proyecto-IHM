@@ -1,13 +1,11 @@
-// Vista 0 · Panel principal: estado de los 3 invernaderos de un vistazo
-// (E3 Contenedor 0). En el PC añade zonas, sectores y la columna de alarmas
-// activas (enlace doble Panel ⇉ Centro de alarmas).
+// Panel principal: estado de los 3 invernaderos de un vistazo
 import QtQuick
 import QtQuick.Layouts
 import "../componentes"
 
 Item {
     id: vista
-    property bool completa: false            // true en el PC
+    property bool completa: false 
     signal abrirInvernadero(int numero)
     signal abrirAlarma(int alarmaId)
 
@@ -33,7 +31,7 @@ Item {
             Layout.margins: vista.completa ? 24 : Estilo.margen
             spacing: vista.completa ? 24 : Estilo.margen
 
-            // Una tarjeta por invernadero (modelo C++, S5)
+            // Una tarjeta por invernadero
             Repeater {
                 model: supervisor.invernaderos
                 delegate: TarjetaInvernadero {

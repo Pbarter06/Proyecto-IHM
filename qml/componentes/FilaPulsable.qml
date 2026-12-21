@@ -1,5 +1,4 @@
-// Fila que se pulsa entera (TapHandler, S4) y termina en "›".
-// Sustituye a los botones "Controlar" / "Ver" de la versión anterior.
+// Fila que se pulsa entera 
 import QtQuick
 import QtQuick.Layouts
 

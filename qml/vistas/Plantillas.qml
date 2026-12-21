@@ -1,7 +1,6 @@
-// Vista 6 en el panel táctil · Plantillas.
-//  - Operario: solo consulta (E3 Contenedor 6, evita desconfiguraciones).
-//  - Técnico agrónomo: el mismo formulario de Programación que en el PC,
-//    con desplazamiento vertical porque no cabe en 600 px.
+// Plantillas
+//  - Operario: solo consulta .
+//  - Técnico agrónomo: el mismo formulario de Programación que en el PC
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -22,7 +21,7 @@ Item {
         spacing: 0
         BarraSuperior { Layout.fillWidth: true; titulo: "Plantillas" }
 
-        // ---- Técnico: edición
+        // Técnico: edición
         ColumnLayout {
             visible: supervisor.perfilTecnico
             Layout.fillWidth: true
@@ -58,7 +57,7 @@ Item {
             }
         }
 
-        // ---- Operario: solo consulta
+        // Operario: solo consulta
         ColumnLayout {
             visible: !supervisor.perfilTecnico
             Layout.fillWidth: true

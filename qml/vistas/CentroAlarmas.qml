@@ -1,6 +1,4 @@
-// Vista 3 · Centro de alarmas (E3 Contenedor 3). Lista ordenada (críticas
-// primero, luego avisos, por hora) con filtro por invernadero e histórico
-// (QSortFilterProxyModel en C++, S6).
+//Centro de alarmas. Lista ordenada (críticas primero, luego avisos, por hora) 
 import QtQuick
 import QtQuick.Layouts
 import "../componentes"

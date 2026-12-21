@@ -1,6 +1,4 @@
-// Icono de estado con FORMA distinta por estado (para daltonismo, Tema 2):
-// círculo = normal, triángulo = aviso, octógono = crítica,
-// cuadrado tachado = sin señal, círculo azul con mano = Manual, "A" = Automático.
+// Icono de estado con FORMA distinta por estado (daltonismo)
 import QtQuick
 
 Canvas {

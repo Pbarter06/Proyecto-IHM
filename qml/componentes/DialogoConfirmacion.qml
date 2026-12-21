@@ -1,5 +1,4 @@
-// Confirmación de maniobras críticas (S7: Dialog modal). Explica las
-// consecuencias antes de actuar (E1 §4.2, Nielsen H5).
+// Confirmación de maniobras críticas 
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts

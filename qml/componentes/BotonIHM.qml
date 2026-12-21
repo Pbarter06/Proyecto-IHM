@@ -1,6 +1,4 @@
-// Botón táctil común (altura 56 px ≥ 48 px). Tipos: "primario" (azul, acción
-// o modo Manual), "secundario", "peligro" (maniobra crítica), "alarma",
-// "bloqueado" (sin permiso en este perfil).
+// Botón táctil común 
 import QtQuick
 import QtQuick.Controls
 

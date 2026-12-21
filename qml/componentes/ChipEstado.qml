@@ -1,4 +1,4 @@
-// Etiqueta de estado: icono con forma + texto (el color nunca va solo).
+// Etiqueta de estado: icono con forma + texto 
 import QtQuick
 import QtQuick.Layouts
 

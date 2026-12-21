@@ -1,4 +1,4 @@
-// Flecha "›" que indica que la fila o tarjeta entera se puede pulsar.
+// Flecha "›" que indica que la fila o tarjeta entera se puede pulsar
 import QtQuick
 
 Text {

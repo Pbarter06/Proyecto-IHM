@@ -1,5 +1,5 @@
-// Fila de la lista de alarmas. Se pulsa entera para ver el detalle; solo
-// "Reconocer" es un botón propio (acción real).
+// Fila de la lista de alarmas. Se pulsa entera para ver el detalle
+// "Reconocer" es un botón propio
 import QtQuick
 import QtQuick.Layouts
 
@@ -11,7 +11,7 @@ FilaPulsable {
     property bool activa: true
     property string titulo
     property string subtitulo
-    property bool compacta: false      // columna del PC: chip arriba
+    property bool compacta: false
     signal reconocer()
 
     colorBorde: activa ? Estilo.colorGravedad(gravedad) : Estilo.borde

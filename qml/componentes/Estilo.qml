@@ -1,7 +1,4 @@
-// Estilo.qml — Singleton con los colores y tamaños de toda la aplicación (S8).
-// Colores del documento de requisitos de diseño (ISA-101: fondo neutro y
-// color solo para lo anormal; IEC 60073: rojo emergencia, ámbar aviso,
-// verde normal, azul obligatorio / modo Manual).
+// Colores y tamaños de toda la aplicación 
 pragma Singleton
 import QtQuick
 
@@ -34,7 +31,7 @@ QtObject {
         "radiacion": "#EF6C00"
     })
 
-    // Tipografía en píxeles (18 pt ≈ 24 px; nada por debajo de 18 px)
+    // Tipografía en píxeles (18 pt, 24 px)
     readonly property int fuenteMinima:   18
     readonly property int fuenteEtiqueta: 20
     readonly property int fuenteFila:     20
@@ -42,7 +39,7 @@ QtObject {
     readonly property int fuenteValor:    34
     readonly property int fuenteGrande:   52
 
-    // Métricas táctiles (≥ 48 px; 56 px por el uso con guantes, ley de Fitts)
+    // Métricas táctiles (≥ 48 px; 56 px por el uso con guantes)
     readonly property int botonAlto:      56
     readonly property int botonMinimo:    48
     readonly property int separacion:     8

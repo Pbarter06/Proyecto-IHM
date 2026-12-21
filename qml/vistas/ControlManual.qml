@@ -1,8 +1,4 @@
-// Vista 2 · Control manual de un actuador (E3 Contenedor 2).
-//  - Cambio Automático / Manual con indicador azul permanente.
-//  - Consigna pedida y estado real confirmado por el equipo, por separado
-//    (feedback de Norman).
-//  - Las maniobras críticas piden confirmación (Dialog, S7).
+//Control manual de un actuador
 import QtQuick
 import QtQuick.Layouts
 import "../componentes"

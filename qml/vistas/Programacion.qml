@@ -1,8 +1,5 @@
-// Vista 6 en el PC · Programación de riego y clima (E3 Contenedor 6, E2 CU-04).
-// Editable solo con el perfil técnico (supervisor.perfilTecnico). Formulario con validación (S8):
-//  - en QML: steppers con mínimo y máximo y RegularExpressionValidator en la hora;
-//  - en C++: supervisor.plantillas.validar() comprueba la coherencia;
-//  - StateGroup con los estados sinCambios / conCambios / error / guardado.
+// Programación de riego y clima 
+// Editable solo con el perfil técnico (supervisor.perfilTecnico). Formulario con validación
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -41,7 +38,7 @@ Rectangle {
     onIndiceChanged: cargar()
     Component.onCompleted: cargar()
 
-    // Estados del formulario (S8)
+    // Estados del formulario 
     StateGroup {
         id: estadoForm
         states: [
@@ -124,7 +121,7 @@ Rectangle {
             }
         }
 
-        // ---- Consignas de clima ----
+        // Consignas de clima --------------------------
         Rectangle {
             Layout.fillWidth: true
             implicitHeight: tablaClima.implicitHeight + 2
@@ -215,7 +212,7 @@ Rectangle {
             }
         }
 
-        // Error de validación con causa y solución (Nielsen H9)
+        // Error de validación con causa y solución 
         Rectangle {
             visible: estadoForm.state === "error"
             Layout.fillWidth: true
@@ -241,7 +238,7 @@ Rectangle {
             }
         }
 
-        // ---- Riego por sector ----
+        // Riego por sector ------------------------------------------
         Rectangle {
             Layout.fillWidth: true
             implicitHeight: tablaRiego.implicitHeight + 2

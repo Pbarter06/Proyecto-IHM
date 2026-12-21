@@ -1,5 +1,4 @@
-// Ventana principal. Navegación con StackView (S7), como máximo 2 niveles
-// desde el Panel principal (E1 §4.2):
+// Ventana principal. Navegación con StackView 
 //  - Panel táctil (1024 × 600): barra de navegación fija abajo con 4 destinos.
 //  - PC (1920 × 1080): barra superior; Históricos y Programación en paralelo.
 // Las vistas solo emiten señales; aquí se decide a dónde se navega.
@@ -22,7 +21,7 @@ ApplicationWindow {
 
     property int pestana: 0     // 0 Panel, 1 Alarmas, 2 Históricos, 3 Plantillas
 
-    // ------------------------------------------------------------ navegación
+    // Navegación ----------------------------------------------------------------
     function irA(indice) {
         pestana = indice
         var c = [compPanel, compAlarmas, compHistoricos, compPlantillas][indice]
@@ -93,9 +92,7 @@ ApplicationWindow {
         }
     }
 
-    // ------------------------------------------------- acceso por perfil
-    // Tapa toda la ventana mientras nadie ha entrado. Al entrar o salir se
-    // vuelve al Panel principal.
+    // Acceso por perfil ------------------------------------------------------
     PantallaAcceso {
         anchors.fill: parent
         z: 5
@@ -106,7 +103,7 @@ ApplicationWindow {
         function onSesionCambiada() { ventana.irA(0) }
     }
 
-    // ----------------------------------------------------------- vistas
+    // Vistas ---------------------------------------
     Component {
         id: compPanel
         PanelPrincipal {
@@ -166,9 +163,7 @@ ApplicationWindow {
         }
     }
 
-    // ------------------------------------------- simulador (demostración)
-    // Teclas para provocar los fallos del enunciado durante la demostración
-    // (S4: atajos de teclado). F9 abre el panel con todos los fallos.
+    // Simulador ------------------------------------------------------------------------------
     property int revFallos: 0
     Connections {
         target: simulador

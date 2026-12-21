@@ -1,4 +1,4 @@
-// Iconos de la barra de navegación dibujados con Canvas (sin imágenes de terceros).
+// Iconos de la barra de navegación dibujados con Canvas 
 import QtQuick
 
 Canvas {

@@ -1,6 +1,4 @@
-// Vista 4 · Detalle de alarma y protocolo de actuación (E3 Contenedor 4).
-// Muestra los 9 campos de E3 §4.2. Reconocer no es resolver: la alarma sigue
-// visible hasta que desaparece la causa.
+//Detalle de alarma y protocolo de actuación 
 import QtQuick
 import QtQuick.Layouts
 import "../componentes"
@@ -37,7 +35,7 @@ Item {
             Layout.margins: Estilo.margen
             spacing: 12
 
-            // Descripción en lenguaje natural
+            // Descripción
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 72

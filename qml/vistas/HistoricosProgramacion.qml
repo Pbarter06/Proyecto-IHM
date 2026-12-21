@@ -1,6 +1,4 @@
-// PC · Históricos y Programación a la vez (enlace doble 5 ⇉ 6, E3 §2):
-// el técnico ve el efecto de las consignas sobre las curvas del mismo
-// invernadero.
+// PC - Históricos y Programación a la vez
 import QtQuick
 import QtQuick.Layouts
 import "../componentes"

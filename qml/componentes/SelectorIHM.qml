@@ -1,4 +1,4 @@
-// Lista desplegable (ComboBox, S8) con tamaño táctil y letra ≥ 18 px.
+// Lista desplegable con tamaño táctil y letra ≥ 18 px
 import QtQuick
 import QtQuick.Controls
 

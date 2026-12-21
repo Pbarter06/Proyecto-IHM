@@ -1,5 +1,4 @@
-// Dibujo del cultivo (tomate o pimiento) hecho con Canvas, como IconoNav.
-// En gris: el rojo y el verde se reservan para los estados (ISA-101).
+// Dibujo del cultivo (tomate o pimiento) hecho con Canvas
 import QtQuick
 
 Canvas {

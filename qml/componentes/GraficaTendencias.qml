@@ -1,14 +1,10 @@
-// Gráfica de tendencias dibujada con Canvas (sin módulos extra).
-//  - Eje izquierdo: °C. Eje derecho: % (humedad, suelo; radiación ÷10).
-//  - Los tramos "Sin señal" (NaN) cortan la curva: no se interpolan.
-//  - Marcadores de alarmas: al tocarlos se abre el detalle (E2 CU-03).
-//  - Al pasar el cursor / tocar, se ve el valor exacto y la hora.
+// Gráfica de tendencias dibujada con Canvas 
 import QtQuick
 
 Item {
     id: grafica
-    property var datos: ({})            // resultado de supervisor.serie()
-    property var variables: []          // claves visibles, p. ej. ["tCentro", "tPerimetro"]
+    property var datos: ({})
+    property var variables: []
     property bool marcadores: true
     property int fuente: Estilo.fuenteMinima
     signal eventoPulsado(int alarmaId)
@@ -28,7 +24,7 @@ Item {
         for (var i = 0; i < variables.length; ++i) if (esTemperatura(variables[i])) return true
         return false
     }
-    // Rango del eje de temperatura ajustado a los datos (múltiplos de 5)
+    // Rango del eje de temperatura ajustado a los datos
     function rangoT() {
         var mn = 1e9, mx = -1e9
         for (var i = 0; i < variables.length; ++i) {

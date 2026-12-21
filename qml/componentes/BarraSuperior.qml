@@ -1,11 +1,11 @@
-// Barra superior: "‹ Volver", título y hora (y lo que se añada a la derecha).
+// Barra superior: "‹ Volver", título y hora 
 import QtQuick
 import QtQuick.Layouts
 
 Rectangle {
     id: barra
     property string titulo: ""
-    property string textoVolver: ""          // vacío = sin botón Volver
+    property string textoVolver: "" 
     default property alias derecha: zonaDerecha.data
     signal volver()
 
@@ -33,8 +33,6 @@ Rectangle {
             elide: Text.ElideRight
         }
         RowLayout { id: zonaDerecha; spacing: 12 }
-        // Perfil con el que se ha entrado; tocarlo cierra la sesión.
-        // En el panel solo aparece en las vistas principales (las 4 pestañas).
         BotonIHM {
             visible: !esPC && barra.textoVolver === "" && supervisor.usuario !== ""
             implicitHeight: 48

@@ -1,6 +1,4 @@
-// Tarjeta de un invernadero en el Panel principal. Se pulsa entera.
-// Lo normal va sin color; solo destaca lo que tiene aviso o alarma (ISA-101).
-// completa = true en el PC: añade zonas y humedad del suelo por sector.
+// Tarjeta de un invernadero en el Panel principal. Se pulsa entera
 import QtQuick
 import QtQuick.Layouts
 

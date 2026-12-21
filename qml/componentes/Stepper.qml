@@ -1,4 +1,4 @@
-// Entrada de valores sin teclado en pantalla: botones – y + (E1 §4.2, E2 §2.1).
+// Entrada de valores sin teclado en pantalla: botones – y +
 import QtQuick
 import QtQuick.Layouts
 

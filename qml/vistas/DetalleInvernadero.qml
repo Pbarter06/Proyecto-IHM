@@ -1,6 +1,4 @@
-// Vista 1 · Detalle de un invernadero por zonas y sectores (E3 Contenedor 1).
-// Disposición sinóptica (mapping de Norman): clima por zona, suelo en 2×2,
-// equipos con su modo. Cada equipo se pulsa para controlarlo.
+//Detalle de un invernadero por zonas y sectores
 import QtQuick
 import QtQuick.Layouts
 import "../componentes"
@@ -47,7 +45,7 @@ Item {
                 Layout.fillHeight: true
                 spacing: Estilo.margen
 
-                // --- Clima por zona ---
+                //Clima por zona -------------------
                 ColumnLayout {
                     Layout.preferredWidth: 230
                     Layout.fillWidth: false
@@ -83,7 +81,7 @@ Item {
                     }
                 }
 
-                // --- Humedad del suelo, cuadrícula 2×2 ---
+                //Humedad del suelo -----------------------------------------
                 ColumnLayout {
                     Layout.preferredWidth: 280
                     Layout.fillWidth: false
@@ -144,7 +142,7 @@ Item {
                     }
                 }
 
-                // --- Equipos ---
+                // Equipos ----------------------------------------------------------------------
                 ColumnLayout {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
@@ -155,7 +153,7 @@ Item {
                         FilaPulsable {
                             required property var modelData
                             Layout.fillWidth: true
-                            // En Manual el equipo controlado destaca (Wickens P2)
+                            // En Manual el equipo controlado destaca
                             colorFondo: modelData.manual ? Estilo.manualFondo : Estilo.tarjeta
                             colorBorde: modelData.manual ? Estilo.manual : Estilo.borde
                             grosorBorde: modelData.manual ? 2 : 1

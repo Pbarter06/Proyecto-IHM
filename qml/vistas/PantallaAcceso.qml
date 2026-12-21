@@ -1,8 +1,4 @@
-// Pantalla de acceso · identificación sencilla por perfil (E1 §3, E3 Contenedor 6).
-//  - Operario: entra con un toque (en la caseta no puede haber esperas).
-//  - Técnico agrónomo: código de 4 cifras, con teclado numérico en pantalla
-//    para el panel táctil. Solo el técnico puede cambiar plantillas.
-// Formulario con validador (S8): RegularExpressionValidator de 4 cifras.
+// Pantalla de acceso
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -28,7 +24,7 @@ Rectangle {
         else if (campoCodigo.text.length < 4) campoCodigo.text += t
     }
 
-    // Al volver a esta pantalla (tras "Salir") se empieza de cero
+    // Volver a esta pantalla 
     onVisibleChanged: { eligiendoTecnico = false; mensajeError = ""; campoCodigo.text = "" }
 
     // Absorbe los toques para que no lleguen a la vista de debajo

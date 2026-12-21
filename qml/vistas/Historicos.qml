@@ -1,6 +1,4 @@
-// Vista 5 · Históricos y tendencias (E3 Contenedor 5, E2 CU-03).
-// Panel: 2 curvas por defecto y el resto con los selectores.
-// PC: se ve junto a Programación (enlace doble 5 ⇉ 6).
+//Históricos y tendencias 
 import QtQuick
 import QtQuick.Layouts
 import "../componentes"
