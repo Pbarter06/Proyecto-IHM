@@ -1,5 +1,5 @@
-// Franja de aviso/alarma: un único mensaje por problema, con su color.
-// Se pulsa para abrir el detalle de la alarma.
+// Franja de aviso/alarma: un único mensaje por problema, con su color
+// Se pulsa para abrir el detalle de la alarma
 import QtQuick
 import QtQuick.Layouts
 

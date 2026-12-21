@@ -1,5 +1,5 @@
 // Navegación fija del panel táctil: 4 destinos siempre en el mismo sitio
-// (consistencia, Nielsen H4). El contador rojo indica alarmas activas.
+// (consistencia, Nielsen H4). El contador rojo indica alarmas activas
 import QtQuick
 import QtQuick.Layouts
 
