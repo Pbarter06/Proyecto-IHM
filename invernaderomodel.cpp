@@ -28,6 +28,7 @@ QVariant InvernaderoModel::data(const QModelIndex &index, int role) const
     case EstadoRole: return r.estado;
     case MensajeRole: return r.mensaje;
     case AlarmaPrincipalRole: return r.alarmaPrincipal;
+    case AvisosRole: return r.avisos;
     }
     return {};
 }
@@ -47,6 +48,7 @@ QHash<int, QByteArray> InvernaderoModel::roleNames() const
         {EstadoRole, "estado"},
         {MensajeRole, "mensaje"},
         {AlarmaPrincipalRole, "alarmaPrincipal"},
+        {AvisosRole, "avisos"},
     };
 }
 

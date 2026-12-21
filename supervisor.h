@@ -100,6 +100,8 @@ private:
                   const QString &descripcionCritica = QString());
     void guardarMuestra();
     void actualizarResumenes();
+    static QString textoCorto(const Alarma &a);
+    static QVariantList avisosTarjeta(const QVector<Alarma> &activas, int maximo);
     void actualizarSonido();
     void enviarAlSimulador(int i, int act);
     bool esDeDia() const;

@@ -19,6 +19,7 @@ struct ResumenInvernadero {
     int estado = 0;  // 0 normal, 1 aviso, 2 crítica
     QString mensaje; 
     int alarmaPrincipal = -1; 
+    QVariantList avisos;  
 };
 
 class InvernaderoModel : public QAbstractListModel
@@ -37,7 +38,8 @@ public:
         ModoManualRole,
         EstadoRole,
         MensajeRole,
-        AlarmaPrincipalRole
+        AlarmaPrincipalRole,
+        AvisosRole
     };
 
     explicit InvernaderoModel(QObject *parent = nullptr);

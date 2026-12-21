@@ -353,6 +353,58 @@ QVariantMap Supervisor::alarma(int id) const
     return m;
 }
 
+
+// Texto de una alarma en una sola línea
+QString Supervisor::textoCorto(const Alarma &a)
+{
+    QString lugar = a.ubicacion.section(" · ", 1);   // "zona centro", "sector 4"…
+    lugar.remove("zona ");
+    switch (a.tipo) {
+    case AlarmaModel::Helada:
+        return (a.gravedad == 2 ? "Helada " : "Frío ") + lugar;
+    case AlarmaModel::SensorSinDatos:
+        return lugar.left(1).toUpper() + lugar.mid(1) + " sin señal";
+    case AlarmaModel::FalloBomba:
+        return QStringLiteral("Fallo de la bomba");
+    }
+    return a.titulo;
+}
+
+// Líneas de la tarjeta para alarmas
+QVariantList Supervisor::avisosTarjeta(const QVector<Alarma> &activas, int maximo)
+{
+    struct Linea { Alarma alarma; int mas; };
+    QVector<Linea> lineas;
+    const bool agrupar = activas.size() > maximo;
+    for (const Alarma &a : activas) {
+        auto it = lineas.end();
+        if (agrupar)
+            it = std::find_if(lineas.begin(), lineas.end(), [&a](const Linea &l) {
+                return l.alarma.tipo == a.tipo && l.alarma.gravedad == a.gravedad;
+            });
+        if (it != lineas.end())
+            ++it->mas;
+        else
+            lineas.append({a, 0});
+    }
+
+    const int visibles = lineas.size() > maximo ? maximo - 1 : int(lineas.size());
+    QVariantList r;
+    for (int k = 0; k < visibles; ++k) {
+        const Linea &l = lineas.at(k);
+        r.append(QVariantMap{{"texto", textoCorto(l.alarma)},
+                             {"gravedad", l.alarma.gravedad}, {"mas", l.mas}});
+    }
+    if (visibles < lineas.size()) {
+        int resto = 0;
+        for (int k = visibles; k < lineas.size(); ++k)
+            resto += 1 + lineas.at(k).mas;
+        r.append(QVariantMap{{"texto", QStringLiteral("Otras alarmas")},
+                             {"gravedad", lineas.at(visibles).alarma.gravedad}, {"mas", resto}});
+    }
+    return r;
+}
+
 // Resúmenes y datos
 void Supervisor::actualizarResumenes()
 {
@@ -377,8 +429,11 @@ void Supervisor::actualizarResumenes()
 
         QVector<Alarma> activas = m_alarmas.activasDe(inv);
         std::sort(activas.begin(), activas.end(), [](const Alarma &a, const Alarma &b) {
-            return a.gravedad != b.gravedad ? a.gravedad > b.gravedad : a.hora > b.hora;
+            if (a.gravedad != b.gravedad)
+                return a.gravedad > b.gravedad;
+            return a.hora != b.hora ? a.hora > b.hora : a.id < b.id;
         });
+        r.avisos = avisosTarjeta(activas, m_esPC ? 5 : 3);
         if (!activas.isEmpty()) {
             const Alarma &a = activas.first();
             r.estado = a.gravedad;

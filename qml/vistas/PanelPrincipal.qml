@@ -50,7 +50,7 @@ Item {
                     estadoZonas: model.estadoZonas
                     modoManual: model.modoManual
                     estado: model.estado
-                    mensaje: model.mensaje
+                    avisos: model.avisos
                     onPulsada: vista.abrirInvernadero(model.numero)
                 }
             }

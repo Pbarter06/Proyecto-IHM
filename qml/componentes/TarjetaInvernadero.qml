@@ -15,7 +15,7 @@ Rectangle {
     property var estadoZonas: [0, 0]
     property bool modoManual: false
     property int estado: 0
-    property string mensaje: ""
+    property var avisos: [] 
     property bool completa: false
     signal pulsada()
 
@@ -130,25 +130,45 @@ Rectangle {
 
         Item { Layout.fillHeight: true }
 
-        // Un único mensaje por problema
-        Rectangle {
+        // Alarmas activas, de más a menos grave
+        ColumnLayout {
             visible: tarjeta.estado > 0
             Layout.fillWidth: true
-            implicitHeight: textoAviso.implicitHeight + 24
-            radius: 10
-            color: Estilo.fondoGravedad(tarjeta.estado)
-            border.width: 2
-            border.color: Estilo.colorGravedad(tarjeta.estado)
-            Text {
-                id: textoAviso
-                anchors.fill: parent
-                anchors.margins: 12
-                verticalAlignment: Text.AlignVCenter
-                text: tarjeta.mensaje
-                wrapMode: Text.WordWrap
-                font.pixelSize: Estilo.fuenteEtiqueta
-                font.weight: Font.DemiBold
-                color: Estilo.texto
+            spacing: 6
+            Repeater {
+                model: tarjeta.avisos
+                Rectangle {
+                    id: linea
+                    required property var modelData
+                    Layout.fillWidth: true
+                    implicitHeight: 36
+                    radius: 8
+                    color: Estilo.fondoGravedad(modelData.gravedad)
+                    border.width: 1
+                    border.color: Estilo.colorGravedad(modelData.gravedad)
+                    RowLayout {
+                        anchors.fill: parent
+                        anchors.leftMargin: 8
+                        anchors.rightMargin: 8
+                        spacing: 6
+                        IconoEstado { estado: linea.modelData.gravedad === 2 ? "alarma" : "aviso" }
+                        Text {
+                            Layout.fillWidth: true
+                            text: linea.modelData.texto
+                            elide: Text.ElideRight
+                            font.pixelSize: Estilo.fuenteMinima
+                            font.weight: Font.DemiBold
+                            color: Estilo.texto
+                        }
+                        Text {
+                            visible: linea.modelData.mas > 0
+                            text: "+" + linea.modelData.mas
+                            font.pixelSize: Estilo.fuenteMinima
+                            font.weight: Font.Bold
+                            color: Estilo.texto
+                        }
+                    }
+                }
             }
         }
         Text {
