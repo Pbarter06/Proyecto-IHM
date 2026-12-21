@@ -41,9 +41,15 @@ ApplicationWindow {
         if (pila.currentItem) pila.currentItem.numero = n
     }
     function volver() { if (pila.depth > 1) pila.pop() }
+    
+    //Reducción de tamaño en proporción 
+    readonly property real escala: esPC ? Math.min(1, width / 1920, height / 1000) : 1
 
     ColumnLayout {
-        anchors.fill: parent
+        width: parent.width / ventana.escala
+        height: parent.height / ventana.escala
+        scale: ventana.escala
+        transformOrigin: Item.TopLeft
         spacing: 0
         enabled: supervisor.usuario !== "" 
 

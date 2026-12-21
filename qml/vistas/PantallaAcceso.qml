@@ -17,6 +17,7 @@ Rectangle {
         mensajeError = r
         campoCodigo.text = ""
         if (r === "") eligiendoTecnico = false
+        else if (esPC) campoCodigo.forceActiveFocus()
     }
     function teclear(t) {
         mensajeError = ""
@@ -123,7 +124,10 @@ Rectangle {
                             id: pulsar
                             onTapped: {
                                 vista.mensajeError = ""
-                                if (tarjeta.modelData.tecnico) vista.eligiendoTecnico = true
+                                if (tarjeta.modelData.tecnico) {
+                                    vista.eligiendoTecnico = true
+                                    if (esPC) campoCodigo.forceActiveFocus()  
+                                }
                                 else { vista.eligiendoTecnico = false; supervisor.entrar(false) }
                             }
                         }
@@ -166,11 +170,12 @@ Rectangle {
                     // Teclado numérico para el panel táctil
                     GridLayout {
                         Layout.fillWidth: true
-                        columns: 3
+                        columns: esPC ? 1 : 3
                         rowSpacing: 8
                         columnSpacing: 8
                         Repeater {
-                            model: ["1", "2", "3", "4", "5", "6", "7", "8", "9", "borrar", "0", "Entrar"]
+                            model: esPC ? ["Entrar"]
+                                        : ["1", "2", "3", "4", "5", "6", "7", "8", "9", "borrar", "0", "Entrar"]
                             BotonIHM {
                                 required property string modelData
                                 Layout.fillWidth: true
@@ -189,8 +194,10 @@ Rectangle {
                         Layout.preferredHeight: 2 * fontMetrics.height
                         wrapMode: Text.WordWrap
                         verticalAlignment: Text.AlignTop
-                        text: vista.mensajeError
-                        font.pixelSize: Estilo.fuenteMinima; font.weight: Font.DemiBold; color: Estilo.critico
+                        text: vista.mensajeError !== "" ? vista.mensajeError
+                              : (esPC ? "Escriba las 4 cifras y pulse Intro." : "")
+                        font.pixelSize: Estilo.fuenteMinima; font.weight: Font.DemiBold
+                        color: vista.mensajeError !== "" ? Estilo.critico : Estilo.texto2
                     }
                 }
             }

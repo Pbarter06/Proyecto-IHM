@@ -141,8 +141,8 @@ Rectangle {
                     RowLayout {
                         anchors.fill: parent; anchors.leftMargin: 14; anchors.rightMargin: 14
                         Text { Layout.preferredWidth: 230; text: "Clima"; font.pixelSize: Estilo.fuenteMinima; font.weight: Font.DemiBold; color: Estilo.texto2 }
-                        Text { Layout.fillWidth: true; text: "Día"; font.pixelSize: Estilo.fuenteMinima; font.weight: Font.DemiBold; color: Estilo.texto2 }
-                        Text { Layout.fillWidth: true; text: "Noche"; font.pixelSize: Estilo.fuenteMinima; font.weight: Font.DemiBold; color: Estilo.texto2 }
+                        Text { Layout.fillWidth: true; Layout.preferredWidth: 1; horizontalAlignment: Text.AlignHCenter; text: "Día"; font.pixelSize: Estilo.fuenteMinima; font.weight: Font.DemiBold; color: Estilo.texto2 }
+                        Text { Layout.fillWidth: true; Layout.preferredWidth: 1; horizontalAlignment: Text.AlignHCenter; text: "Noche"; font.pixelSize: Estilo.fuenteMinima; font.weight: Font.DemiBold; color: Estilo.texto2 }
                     }
                 }
                 Repeater {
@@ -163,6 +163,7 @@ Rectangle {
                                 required property var modelData
                                 readonly property string campo: parent.modelData.c + modelData
                                 Layout.fillWidth: true
+                                Layout.preferredWidth: 1
                                 tamanoBoton: 48; tamanoValor: 20; anchoValor: 80
                                 valor: vista.borrador[campo] || 0
                                 minimo: parent.modelData.min; maximo: parent.modelData.max
@@ -195,12 +196,14 @@ Rectangle {
                     Layout.topMargin: 4; Layout.bottomMargin: 6
                     Text { Layout.preferredWidth: 230; text: "Helada: aviso / crítica (°C)"; wrapMode: Text.WordWrap; font.pixelSize: Estilo.fuenteMinima; font.weight: Font.Medium; color: Estilo.texto }
                     Stepper {
+                        Layout.preferredWidth: 1
                         Layout.fillWidth: true
                         tamanoBoton: 48; tamanoValor: 20; anchoValor: 80
                         valor: vista.borrador.heladaAviso || 0; minimo: 0; maximo: 10; paso: 0.1; decimales: 1
                         editable: vista.editable; error: vista.error("heladaAviso")
                         onModificado: (v) => vista.poner("heladaAviso", v)
                     }
+                    Layout.preferredWidth: 1
                     Stepper {
                         Layout.fillWidth: true
                         tamanoBoton: 48; tamanoValor: 20; anchoValor: 80
@@ -262,8 +265,9 @@ Rectangle {
                             model: [ ["Riego", 100], ["Inicio", 110], ["Duración (min)", 0], ["Veces/día", 0], ["Mínimo suelo", 0] ]
                             Text {
                                 required property var modelData
-                                Layout.preferredWidth: modelData[1] > 0 ? modelData[1] : -1
+                                Layout.preferredWidth: modelData[1] > 0 ? modelData[1] : 1
                                 Layout.fillWidth: modelData[1] === 0
+                                horizontalAlignment: modelData[0] === "Riego" ? Text.AlignLeft : Text.AlignHCenter
                                 text: modelData[0]; font.pixelSize: Estilo.fuenteMinima; font.weight: Font.DemiBold; color: Estilo.texto2
                             }
                         }
@@ -304,6 +308,7 @@ Rectangle {
                             Stepper {
                                 required property var modelData
                                 Layout.fillWidth: true
+                                Layout.preferredWidth: 1
                                 tamanoBoton: 48; tamanoValor: 20; anchoValor: 50
                                 valor: filaRiego.r[modelData.c] || 0
                                 minimo: modelData.min; maximo: modelData.max; paso: modelData.paso
