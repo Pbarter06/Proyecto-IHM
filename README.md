@@ -52,6 +52,28 @@ Entrega 3 (Contenedor 6), no un sistema de seguridad. El código está en `super
 queda registrada como evento, y al reconocer una alarma se guarda el perfil y el lugar
 (p. ej. «Operario (caseta)»).
 
+La pantalla de acceso es la única con imagen de fondo. La imagen lleva un velo que la suaviza y el
+texto va sobre un recuadro liso, para mantener el contraste. Las pantallas de supervisión usan un
+fondo neutro (ISA-101). Mientras nadie ha entrado, el resto de la interfaz no recibe toques.
+
+## Panel principal y detalle de invernadero
+
+Cada invernadero tiene una tarjeta con su cultivo, temperatura, humedad, modo y alarmas activas.
+En el PC se añaden las zonas, la humedad del suelo por sector y una columna con todas las alarmas.
+
+- **Cultivo:** un dibujo de tomate o de pimiento que cambia con la plantilla aplicada. Va en gris
+  porque el color se reserva para los estados.
+- **Alarmas de la tarjeta:** ordenadas de más a menos grave y, a igual gravedad, de más a menos reciente.
+
+| Situación | Qué se muestra |
+|---|---|
+| Caben todas (hasta 3 en el panel y 5 en el PC) | Una línea por alarma |
+| No caben todas | Una línea por categoría con su cuenta, p. ej. «Sector 1 sin señal +2» |
+| Tampoco caben las categorías | Las más graves y una última línea, p. ej. «Otras alarmas +4» |
+
+En el **detalle de invernadero**, las zonas de clima (centro y perímetro) son dos tarjetas separadas y
+los 4 sectores de riego van juntos en un único recuadro, para que no se confundan (Gestalt, región común).
+
 ## Teclas para la demostración
 
 | Tecla | Fallo simulado |
@@ -67,17 +89,18 @@ queda registrada como evento, y al reconocer una alarma se guarda el perfil y el
 
 ```
 InvernaderoIHM.pro          proyecto qmake
-qml.qrc                     recursos (QML, sonido)
+qml.qrc                     recursos (QML, sonido, imagen)
 main.cpp                    arranque, opciones y exposición de objetos a QML
 simulador.h/.cpp            simulador SUSTITUTO (ver más abajo)
 supervisor.h/.cpp           lógica: control automático, alarmas, órdenes, históricos
 alarmamodel.h/.cpp          QAbstractListModel de alarmas + registro SQLite
 alarmafiltro.h/.cpp         QSortFilterProxyModel (filtro por invernadero / histórico)
-invernaderomodel.h/.cpp     QAbstractListModel con el resumen de cada invernadero
+invernaderomodel.h/.cpp     QAbstractListModel con el resumen y los avisos de cada invernadero
 plantillas.h/.cpp           plantillas de cultivo (JSON) y su validación
 qml/Main.qml                ventana, navegación (StackView) y atajos de demo
 qml/componentes/            Estilo (Singleton) y componentes reutilizables
 qml/vistas/                 pantalla de acceso y las vistas 0–6 del diseño conceptual
+imagenes/fondo_acceso.jpg   imagen de fondo de la pantalla de acceso
 sonidos/alarma.wav          aviso sonoro de alarma crítica sin reconocer
 ```
 
@@ -89,7 +112,7 @@ Plantillas. En el PC, Históricos y Programación se ven a la vez, una al lado d
 
 | Práctica | Dónde se usa |
 |---|---|
-| S1 QML básico + lógica en C++ | `setContextProperty("supervisor", …)`, `main.cpp` |
+| S1 QML básico + lógica en C++ | `setContextProperty("supervisor", …)`, `main.cpp`; `Image` con recurso `.qrc` en `PantallaAcceso.qml` |
 | S2 Layouts, State, Transition | Todas las vistas con `RowLayout` / `ColumnLayout` / `GridLayout`; estados y transiciones en `Programacion.qml` |
 | S3 Q_PROPERTY / NOTIFY, Q_INVOKABLE, Connections | `Supervisor`, `Simulador`; `Connections` en `Main.qml` |
 | S4 Teclado y handlers | `Shortcut` F1–F12, `TapHandler` en filas y tarjetas |
@@ -114,7 +137,20 @@ objeto en `main.cpp` en lugar de `Simulador` y adaptar las llamadas de `supervis
 (lecturas `temperatura()`, `humedadSuelo()`… y órdenes `ordenar…()`), que están
 concentradas en `Supervisor::procesar()` y `Supervisor::enviarAlSimulador()`.
 
+**Fecha simulada:** la simulación empieza siempre el 14/12/2026 a las 07:25. Al arrancar se calculan
+24 h de golpe para tener histórico, así que la aplicación se abre el 15/12/2026 a las 07:25. Para usar
+la fecha del ordenador, hay que cambiar la línea de `m_hora` en el constructor de `simulador.cpp` por
+la alternativa que está comentada justo debajo.
+
+## Recursos gráficos
+
+- **Iconos y dibujos de los cultivos:** dibujados en QML con Canvas (`IconoNav`, `IconoEstado`, `IconoCultivo`).
+- **Imagen de fondo** (`imagenes/fondo_acceso.jpg`, 1920 × 1080): ilustración generada con Claude (Anthropic).
+
+Ninguno usa recursos de terceros.
+
 ## Uso de IA
 
 El código se generó con ayuda de Claude (Anthropic) a partir del prototipo de Figma del grupo,
-y el grupo lo revisó y probó. Los iconos se dibujan en QML (Canvas) y no usan recursos de terceros.
+y el grupo lo revisó y probó. También se usó para la imagen de fondo de la pantalla de acceso, los
+dibujos de los cultivos, la agrupación de alarmas en las tarjetas y este README.
