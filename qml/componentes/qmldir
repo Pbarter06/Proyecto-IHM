@@ -1,0 +1,16 @@
+singleton Estilo 1.0 Estilo.qml
+AvisoDestacado 1.0 AvisoDestacado.qml
+BarraNavegacion 1.0 BarraNavegacion.qml
+BarraSuperior 1.0 BarraSuperior.qml
+BotonIHM 1.0 BotonIHM.qml
+ChipEstado 1.0 ChipEstado.qml
+Chevron 1.0 Chevron.qml
+DialogoConfirmacion 1.0 DialogoConfirmacion.qml
+FilaAlarma 1.0 FilaAlarma.qml
+FilaPulsable 1.0 FilaPulsable.qml
+GraficaTendencias 1.0 GraficaTendencias.qml
+IconoEstado 1.0 IconoEstado.qml
+IconoNav 1.0 IconoNav.qml
+Stepper 1.0 Stepper.qml
+TarjetaInvernadero 1.0 TarjetaInvernadero.qml
+SelectorIHM 1.0 SelectorIHM.qml

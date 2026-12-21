@@ -1,0 +1,184 @@
+// Vista 1 · Detalle de un invernadero por zonas y sectores (E3 Contenedor 1).
+// Disposición sinóptica (mapping de Norman): clima por zona, suelo en 2×2,
+// equipos con su modo. Cada equipo se pulsa para controlarlo.
+import QtQuick
+import QtQuick.Layouts
+import "../componentes"
+
+Item {
+    id: vista
+    property int numero: 1
+    property string textoVolver: "Panel"
+    readonly property var d: { supervisor.revision; return supervisor.datos(numero) }
+    signal volver()
+    signal abrirControl(int actuador)
+    signal abrirAlarma(int alarmaId)
+    signal abrirHistoricos()
+
+    ColumnLayout {
+        anchors.fill: parent
+        spacing: 0
+
+        BarraSuperior {
+            Layout.fillWidth: true
+            titulo: vista.d.nombre + " · " + vista.d.cultivo
+            textoVolver: vista.textoVolver
+            onVolver: vista.volver()
+            BotonIHM { text: "Históricos"; implicitHeight: 48; onClicked: vista.abrirHistoricos() }
+        }
+
+        ColumnLayout {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            Layout.margins: Estilo.margen
+            spacing: 12
+
+            AvisoDestacado {
+                visible: vista.d.estado > 0
+                Layout.fillWidth: true
+                conChip: false
+                gravedad: vista.d.estado
+                texto: vista.d.mensaje || ""
+                onPulsada: vista.abrirAlarma(vista.d.alarmaPrincipal)
+            }
+
+            RowLayout {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                spacing: Estilo.margen
+
+                // --- Clima por zona ---
+                ColumnLayout {
+                    Layout.preferredWidth: 230
+                    Layout.fillWidth: false
+                    Layout.fillHeight: true
+                    spacing: Estilo.separacion
+                    Text { text: "Clima"; font.pixelSize: Estilo.fuenteEtiqueta; font.weight: Font.DemiBold; color: Estilo.texto2 }
+                    Repeater {
+                        model: [ { n: "Zona centro", t: vista.d.tCentro, h: vista.d.hCentro },
+                                 { n: "Zona perímetro", t: vista.d.tPerimetro, h: vista.d.hPerimetro } ]
+                        Rectangle {
+                            required property var modelData
+                            required property int index
+                            readonly property int g: (vista.d.estadoZonas || [0, 0])[index] || 0
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            radius: Estilo.radio
+                            color: g > 0 ? Estilo.fondoGravedad(g) : Estilo.tarjeta
+                            border.width: g > 0 ? 2 : 1
+                            border.color: g > 0 ? Estilo.colorGravedad(g) : Estilo.borde
+                            Column {
+                                anchors.left: parent.left; anchors.leftMargin: 14
+                                anchors.verticalCenter: parent.verticalCenter
+                                spacing: 0
+                                Text { text: modelData.n; font.pixelSize: Estilo.fuenteEtiqueta; font.weight: Font.DemiBold; color: Estilo.texto2 }
+                                Text {
+                                    text: Estilo.valido(modelData.t) ? Estilo.num(modelData.t) + " °C" : "Sin señal"
+                                    font.pixelSize: 40; font.weight: Font.Bold
+                                    color: Estilo.valido(modelData.t) ? Estilo.texto : Estilo.sinDatos
+                                }
+                                Text { text: "Humedad " + Estilo.num(modelData.h, 0) + " %"; font.pixelSize: Estilo.fuenteEtiqueta; color: Estilo.texto2 }
+                            }
+                        }
+                    }
+                }
+
+                // --- Humedad del suelo, cuadrícula 2×2 ---
+                ColumnLayout {
+                    Layout.preferredWidth: 280
+                    Layout.fillWidth: false
+                    Layout.fillHeight: true
+                    spacing: Estilo.separacion
+                    Text { text: "Humedad del suelo"; font.pixelSize: Estilo.fuenteEtiqueta; font.weight: Font.DemiBold; color: Estilo.texto2 }
+                    GridLayout {
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        columns: 2
+                        rowSpacing: Estilo.separacion
+                        columnSpacing: Estilo.separacion
+                        Repeater {
+                            model: vista.d.suelo || []
+                            Rectangle {
+                                required property var modelData
+                                required property int index
+                                readonly property bool ok: Estilo.valido(modelData)
+                                readonly property bool bajo: ok && modelData < ((vista.d.sueloMinimo || [])[index] || 0)
+                                readonly property bool regando: (vista.d.regando || [])[index] === true
+                                Layout.fillWidth: true
+                                Layout.fillHeight: true
+                                radius: Estilo.radio
+                                color: ok ? Estilo.tarjeta : Estilo.sinDatosFondo
+                                border.color: Estilo.borde
+                                Column {
+                                    anchors.left: parent.left; anchors.leftMargin: 12
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    spacing: 2
+                                    Text { text: "Sector " + (index + 1); font.pixelSize: Estilo.fuenteEtiqueta; color: Estilo.texto2 }
+                                    Text {
+                                        visible: ok
+                                        text: Estilo.num(modelData, 0) + " %"
+                                        font.pixelSize: Estilo.fuenteValor; font.weight: Font.Bold
+                                        color: Estilo.texto
+                                    }
+                                    ChipEstado { visible: !ok; estado: "sinDatos"; texto: "Sin señal" }
+                                    Text {
+                                        visible: ok && (regando || bajo)
+                                        text: regando ? "Regando" : "Bajo el mínimo"
+                                        font.pixelSize: Estilo.fuenteMinima
+                                        color: Estilo.texto2
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // --- Equipos ---
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    Layout.fillHeight: true
+                    spacing: Estilo.separacion
+                    Text { text: "Equipos"; font.pixelSize: Estilo.fuenteEtiqueta; font.weight: Font.DemiBold; color: Estilo.texto2 }
+                    Repeater {
+                        model: vista.d.actuadores || []
+                        FilaPulsable {
+                            required property var modelData
+                            Layout.fillWidth: true
+                            // En Manual el equipo controlado destaca (Wickens P2)
+                            colorFondo: modelData.manual ? Estilo.manualFondo : Estilo.tarjeta
+                            colorBorde: modelData.manual ? Estilo.manual : Estilo.borde
+                            grosorBorde: modelData.manual ? 2 : 1
+                            onPulsada: vista.abrirControl(modelData.actuador)
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                spacing: 0
+                                Text { text: modelData.nombre; font.pixelSize: Estilo.fuenteFila; font.weight: Font.DemiBold; color: Estilo.texto }
+                                Text {
+                                    Layout.fillWidth: true
+                                    text: modelData.resumen
+                                    elide: Text.ElideRight
+                                    font.pixelSize: Estilo.fuenteMinima
+                                    color: modelData.actuador === 3 && modelData.orden === 1 && modelData.real === 0
+                                           ? Estilo.critico : Estilo.texto2
+                                }
+                            }
+                            ChipEstado {
+                                visible: modelData.manual
+                                estado: "manual"
+                                texto: "Manual"
+                            }
+                            Text {
+                                visible: !modelData.manual
+                                text: "Auto"
+                                font.pixelSize: Estilo.fuenteMinima
+                                font.weight: Font.Medium
+                                color: Estilo.texto2
+                            }
+                        }
+                    }
+                    Item { Layout.fillHeight: true }
+                }
+            }
+        }
+    }
+}

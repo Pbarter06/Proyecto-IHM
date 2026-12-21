@@ -1,0 +1,33 @@
+<RCC>
+    <qresource prefix="/">
+        <file>qml/Main.qml</file>
+        <file>qml/componentes/AvisoDestacado.qml</file>
+        <file>qml/componentes/BarraNavegacion.qml</file>
+        <file>qml/componentes/BarraSuperior.qml</file>
+        <file>qml/componentes/BotonIHM.qml</file>
+        <file>qml/componentes/Chevron.qml</file>
+        <file>qml/componentes/ChipEstado.qml</file>
+        <file>qml/componentes/DialogoConfirmacion.qml</file>
+        <file>qml/componentes/Estilo.qml</file>
+        <file>qml/componentes/FilaAlarma.qml</file>
+        <file>qml/componentes/FilaPulsable.qml</file>
+        <file>qml/componentes/GraficaTendencias.qml</file>
+        <file>qml/componentes/IconoEstado.qml</file>
+        <file>qml/componentes/IconoNav.qml</file>
+        <file>qml/componentes/SelectorIHM.qml</file>
+        <file>qml/componentes/Stepper.qml</file>
+        <file>qml/componentes/TarjetaInvernadero.qml</file>
+        <file>qml/componentes/qmldir</file>
+        <file>qml/vistas/CentroAlarmas.qml</file>
+        <file>qml/vistas/ControlManual.qml</file>
+        <file>qml/vistas/DetalleAlarma.qml</file>
+        <file>qml/vistas/DetalleInvernadero.qml</file>
+        <file>qml/vistas/Historicos.qml</file>
+        <file>qml/vistas/HistoricosProgramacion.qml</file>
+        <file>qml/vistas/PanelPrincipal.qml</file>
+        <file>qml/vistas/Plantillas.qml</file>
+        <file>qml/vistas/PantallaAcceso.qml</file>
+        <file>qml/vistas/Programacion.qml</file>
+        <file>sonidos/alarma.wav</file>
+    </qresource>
+</RCC>
