@@ -888,6 +888,7 @@ qrc_qml.cpp: ../../qml.qrc \
 		../../sonidos/alarma.wav \
 		../../qml/Main.qml \
 		../../qml/componentes/DialogoConfirmacion.qml \
+		../../qml/componentes/BotonSalir.qml \
 		../../qml/componentes/GraficaTendencias.qml \
 		../../qml/componentes/FilaAlarma.qml \
 		../../qml/componentes/IconoEstado.qml \

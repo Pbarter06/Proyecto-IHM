@@ -32,6 +32,7 @@ Item {
                         required property var modelData
                         required property int index
                         text: modelData
+                        Layout.preferredWidth: implicitWidth - 16
                         tipo: vista.filtro.invernadero === index ? "primario" : "secundario"
                         onClicked: vista.filtro.invernadero = index
                     }
@@ -39,6 +40,7 @@ Item {
                 Item { Layout.fillWidth: true }
                 BotonIHM {
                     text: "Historial"
+                    Layout.preferredWidth: implicitWidth - 16
                     tipo: vista.filtro.historico ? "primario" : "secundario"
                     onClicked: vista.filtro.historico = !vista.filtro.historico
                 }

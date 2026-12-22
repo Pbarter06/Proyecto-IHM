@@ -94,7 +94,7 @@ Item {
                             anchors.margins: 18
                             spacing: 8
                             Text { Layout.fillWidth: true; text: p.nombre; wrapMode: Text.WordWrap; font.pixelSize: 24; font.weight: Font.Bold; color: Estilo.texto }
-                            ChipEstado { estado: "normal"; texto: "En uso: Invernadero " + (index + 1) }
+                            ChipEstado { estado: "normal"; texto: "En invernadero " + (index + 1) }
                             Repeater {
                                 model: [
                                     { l: "Ventilar día / noche", v: Estilo.num(p.ventilarDia, 0) + " / " + Estilo.num(p.ventilarNoche, 0) + " °C" },

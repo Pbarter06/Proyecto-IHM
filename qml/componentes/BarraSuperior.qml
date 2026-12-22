@@ -33,11 +33,16 @@ Rectangle {
             elide: Text.ElideRight
         }
         RowLayout { id: zonaDerecha; spacing: 12 }
-        BotonIHM {
+        Text {
+            visible: botonSalir.visible
+            text: supervisor.usuario
+            font.pixelSize: Estilo.fuenteEtiqueta
+            font.weight: Font.DemiBold
+            color: Estilo.texto
+        }
+        BotonSalir {
+            id: botonSalir
             visible: !esPC && barra.textoVolver === "" && supervisor.usuario !== ""
-            implicitHeight: 48
-            text: supervisor.usuario + " · Salir"
-            onClicked: supervisor.salir()
         }
         Text {
             text: supervisor.horaTexto

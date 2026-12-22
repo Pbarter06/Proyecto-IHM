@@ -26,21 +26,21 @@ Rectangle {
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: tarjeta.completa ? 24 : 18
+        anchors.margins: tarjeta.completa ? 24 : 14
         spacing: tarjeta.completa ? 14 : 10
 
         RowLayout {
             Layout.fillWidth: true
-            spacing: 12
+            spacing: tarjeta.completa ? 12 : 8
             IconoCultivo {
                 cultivo: tarjeta.cultivo
-                implicitWidth: tarjeta.completa ? 48 : 40
+                implicitWidth: tarjeta.completa ? 48 : 32
                 implicitHeight: implicitWidth
             }
             ColumnLayout {
                 spacing: 0
                 Layout.fillWidth: true
-                Text { text: tarjeta.nombre; font.pixelSize: tarjeta.completa ? 30 : Estilo.fuenteTitulo; font.weight: Font.Bold; color: Estilo.texto }
+                Text { text: tarjeta.nombre; font.pixelSize: tarjeta.completa ? 30 : 22; font.weight: Font.Bold; color: Estilo.texto }
                 Text { text: tarjeta.cultivo; font.pixelSize: Estilo.fuenteMinima; color: Estilo.texto2; elide: Text.ElideRight; Layout.fillWidth: true }
             }
             Chevron {}

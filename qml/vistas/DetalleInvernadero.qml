@@ -11,7 +11,6 @@ Item {
     signal volver()
     signal abrirControl(int actuador)
     signal abrirAlarma(int alarmaId)
-    signal abrirHistoricos()
 
     ColumnLayout {
         anchors.fill: parent
@@ -22,7 +21,6 @@ Item {
             titulo: vista.d.nombre + " · " + vista.d.cultivo
             textoVolver: vista.textoVolver
             onVolver: vista.volver()
-            BotonIHM { text: "Históricos"; implicitHeight: 48; onClicked: vista.abrirHistoricos() }
         }
 
         ColumnLayout {
@@ -67,7 +65,7 @@ Item {
                             border.color: g > 0 ? Estilo.colorGravedad(g) : Estilo.borde
                             Column {
                                 anchors.left: parent.left; anchors.leftMargin: 14
-                                anchors.verticalCenter: parent.verticalCenter
+                                anchors.top: parent.top; anchors.topMargin: esPC ? 18 : 12
                                 spacing: 0
                                 Text { text: modelData.n; font.pixelSize: esPC ? 26 : Estilo.fuenteEtiqueta; font.weight: Font.DemiBold; color: Estilo.texto2 }
                                 Text {
@@ -117,10 +115,16 @@ Item {
                                     color: ok ? Estilo.fondoHumedad(modelData) : Estilo.sinDatosFondo
                                     border.width: ok ? 0 : 1
                                     border.color: Estilo.sinDatos
+                                    Text {
+                                        anchors.left: parent.left; anchors.leftMargin: esPC ? 14 : 12
+                                        anchors.top: parent.top; anchors.topMargin: esPC ? 18 : 10
+                                        text: "Sector " + (index + 1)
+                                        font.pixelSize: esPC ? 24 : Estilo.fuenteMinima
+                                        color: Estilo.texto2
+                                    }
                                     Column {
                                         anchors.centerIn: parent
                                         spacing: 2
-                                        Text { anchors.horizontalCenter: parent.horizontalCenter; text: "Sector " + (index + 1); font.pixelSize: esPC ? 24 : Estilo.fuenteMinima; color: Estilo.texto2 }
                                         Text {
                                             anchors.horizontalCenter: parent.horizontalCenter
                                             visible: ok
@@ -164,6 +168,8 @@ Item {
                             onPulsada: vista.abrirControl(modelData.actuador)
                             ColumnLayout {
                                 Layout.fillWidth: true
+                                Layout.alignment: Qt.AlignTop
+                                Layout.topMargin: esPC ? 18 : 12
                                 spacing: 0
                                 Text { text: modelData.nombre; font.pixelSize: esPC ? 26 : Estilo.fuenteFila; font.weight: Font.DemiBold; color: Estilo.texto }
                                 Text {

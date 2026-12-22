@@ -4,7 +4,7 @@ import QtQuick
 
 QtObject {
     // Neutros
-    readonly property color fondo:          "#E8EAED"
+    readonly property color fondo:          "#E8EAED" 
     readonly property color tarjeta:        "#FFFFFF"
     readonly property color borde:          "#C4C7CC"
     readonly property color texto:          "#1A1A1A"
@@ -50,7 +50,7 @@ QtObject {
     readonly property int margen:         16
     readonly property int radio:          12
     readonly property int barraAlto:      64
-    readonly property int navegacionAlto: 72
+    readonly property int navegacionAncho: 124
 
     // Utilidades
     function colorGravedad(g) { return g === 2 ? critico : (g === 1 ? aviso : borde) }

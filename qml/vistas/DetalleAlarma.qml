@@ -9,6 +9,11 @@ Item {
     property string textoVolver: "Alarmas"
     readonly property var a: { supervisor.revision; return supervisor.alarma(alarmaId) }
     readonly property bool activa: a.estado !== 2
+    // En la ficha el estado empieza la frase: "resuelta 07:40" -> "Resuelta 07:40"
+    readonly property string estadoFicha: {
+        var t = a.estadoTexto || ""
+        return t.charAt(0).toUpperCase() + t.slice(1)
+    }
     readonly property var tipos: ["Helada o frío", "Fallo de equipo", "Corte de agua", "Sensor sin datos"]
     readonly property var acciones: ({ "ventanas": 0, "calefaccion": 1, "pantallas": 2, "bomba": 3 })
     signal volver()
@@ -89,7 +94,7 @@ Item {
                                     { l: "Equipo o variable", v: vista.a.equipo || "" },
                                     { l: "Valor", v: vista.a.valor || "" },
                                     { l: "Fecha y hora", v: vista.a.fechaHora || "" },
-                                    { l: "Estado", v: (vista.a.estadoTexto || "")
+                                    { l: "Estado", v: vista.estadoFicha
                                                       + (vista.a.reconocidaPor ? " por " + vista.a.reconocidaPor : "") }
                                 ]
                                 ColumnLayout {

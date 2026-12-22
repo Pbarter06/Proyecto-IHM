@@ -16,7 +16,7 @@ Item {
         BarraSuperior {
             visible: !vista.completa
             Layout.fillWidth: true
-            titulo: "Panel principal"
+            titulo: "Panel"
             Text {
                 text: supervisor.exteriorTexto
                 font.pixelSize: Estilo.fuenteEtiqueta
@@ -57,7 +57,7 @@ Item {
             Rectangle {
                 visible: vista.completa
                 Layout.preferredWidth: 470
-                    Layout.fillWidth: false
+                Layout.fillWidth: false
                 Layout.fillHeight: true
                 radius: 16
                 color: Estilo.tarjeta

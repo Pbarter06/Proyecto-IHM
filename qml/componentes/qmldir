@@ -3,6 +3,7 @@ AvisoDestacado 1.0 AvisoDestacado.qml
 BarraNavegacion 1.0 BarraNavegacion.qml
 BarraSuperior 1.0 BarraSuperior.qml
 BotonIHM 1.0 BotonIHM.qml
+BotonSalir 1.0 BotonSalir.qml
 ChipEstado 1.0 ChipEstado.qml
 Chevron 1.0 Chevron.qml
 DialogoConfirmacion 1.0 DialogoConfirmacion.qml

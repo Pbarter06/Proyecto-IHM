@@ -42,7 +42,7 @@ Item {
 
         BarraSuperior {
             Layout.fillWidth: true
-            titulo: vista.a.nombre + " · Invernadero " + vista.numero
+            titulo: vista.a.nombre + " · Inv. " + vista.numero
             textoVolver: vista.textoVolver
             onVolver: vista.volver()
             ChipEstado {
@@ -54,8 +54,8 @@ Item {
         ColumnLayout {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            Layout.leftMargin: 120
-            Layout.rightMargin: 120
+            Layout.leftMargin: esPC ? 120 : 64
+            Layout.rightMargin: esPC ? 120 : 64
             Layout.topMargin: Estilo.margen
             Layout.bottomMargin: Estilo.margen
             spacing: 14

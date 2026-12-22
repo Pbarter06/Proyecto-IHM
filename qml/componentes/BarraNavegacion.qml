@@ -1,51 +1,67 @@
-// Navegación fija del panel táctil: 4 destinos siempre en el mismo sitio
-// (consistencia, Nielsen H4). El contador rojo indica alarmas activas
+// Navegación fija, igual en las dos versiones (consistencia, Nielsen H4).
+//  - Panel táctil: vertical, a la izquierda.
+//  - PC: horizontal, dentro de la barra superior.
+// El contador indica las alarmas activas
 import QtQuick
 import QtQuick.Layouts
 
 Rectangle {
     id: barra
     property int actual: 0
+    property bool horizontal: false
+    property var destinos: [
+        { texto: "Panel", icono: "panel", indice: 0 },
+        { texto: "Alarmas", icono: "alarmas", indice: 1 },
+        { texto: "Históricos", icono: "historicos", indice: 2 },
+        { texto: "Plantillas", icono: "plantillas", indice: 3 }
+    ]
     signal seleccionada(int indice)
 
-    readonly property var destinos: [
-        { texto: "Panel", icono: "panel" },
-        { texto: "Alarmas", icono: "alarmas" },
-        { texto: "Históricos", icono: "historicos" },
-        { texto: "Plantillas", icono: "plantillas" }
-    ]
-
-    implicitHeight: Estilo.navegacionAlto
+    implicitWidth: horizontal ? pestanas.implicitWidth : Estilo.navegacionAncho
     color: Estilo.tarjeta
-    Rectangle { anchors.top: parent.top; width: parent.width; height: 1; color: Estilo.borde }
+    // Línea que separa la barra vertical del contenido
+    Rectangle { visible: !barra.horizontal; anchors.right: parent.right; width: 1; height: parent.height; color: Estilo.borde }
 
-    RowLayout {
+    GridLayout {
+        id: pestanas
         anchors.fill: parent
-        spacing: 0
+        anchors.rightMargin: barra.horizontal ? 0 : 1
+        columns: barra.horizontal ? barra.destinos.length : 1
+        rowSpacing: 0
+        columnSpacing: 0
         Repeater {
             model: barra.destinos
             delegate: Rectangle {
                 id: pestana
                 required property var modelData
-                required property int index
-                readonly property bool activa: barra.actual === index
+                readonly property bool activa: barra.actual === modelData.indice
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                color: activa ? Estilo.manualFondo : (tap.pressed ? Estilo.fondo : "transparent")
+                implicitWidth: contenido.implicitWidth + 48
+                color: activa ? Estilo.manualFondo
+                     : (tap.pressed || raton.hovered ? Estilo.fondo : "transparent")
+                // Marca del destino actual: a la izquierda en el panel, abajo en el PC
                 Rectangle {
                     visible: pestana.activa
-                    anchors.top: parent.top
-                    width: parent.width; height: 4
+                    anchors.left: parent.left
+                    anchors.bottom: parent.bottom
+                    width: barra.horizontal ? parent.width : 4
+                    height: barra.horizontal ? 4 : parent.height
                     color: Estilo.manual
                 }
-                RowLayout {
+                GridLayout {
+                    id: contenido
                     anchors.centerIn: parent
-                    spacing: 10
+                    columns: barra.horizontal ? 3 : 1
+                    rowSpacing: 6
+                    columnSpacing: 10
                     IconoNav {
+                        Layout.alignment: Qt.AlignCenter
                         nombre: pestana.modelData.icono
                         color: pestana.activa ? Estilo.manual : Estilo.texto2
                     }
                     Text {
+                        Layout.alignment: Qt.AlignCenter
                         text: pestana.modelData.texto
                         font.pixelSize: Estilo.fuenteEtiqueta
                         font.weight: pestana.activa ? Font.Bold : Font.DemiBold
@@ -54,7 +70,8 @@ Rectangle {
                     // Contador de alarmas activas
                     Rectangle {
                         id: contador
-                        visible: pestana.index === 1 && supervisor.alarmas.activas > 0
+                        Layout.alignment: Qt.AlignCenter
+                        visible: pestana.modelData.indice === 1 && supervisor.alarmas.activas > 0
                         implicitWidth: Math.max(28, numero.implicitWidth + 16)
                         implicitHeight: 28
                         radius: 14
@@ -78,9 +95,10 @@ Rectangle {
                         }
                     }
                 }
+                HoverHandler { id: raton; enabled: barra.horizontal }
                 TapHandler {
                     id: tap
-                    onTapped: barra.seleccionada(pestana.index)
+                    onTapped: barra.seleccionada(pestana.modelData.indice)
                 }
             }
         }

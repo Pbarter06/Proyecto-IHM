@@ -1,5 +1,5 @@
 // Ventana principal. Navegación con StackView 
-//  - Panel táctil (1024 × 600): barra de navegación fija abajo con 4 destinos.
+//  - Panel táctil (1024 × 600): barra de navegación fija a la izquierda con 4 destinos.
 //  - PC (1920 × 1080): barra superior; Históricos y Programación en paralelo.
 // Las vistas solo emiten señales; aquí se decide a dónde se navega.
 import QtQuick
@@ -36,10 +36,6 @@ ApplicationWindow {
         pila.push(compDetalleAlarma, { alarmaId: id,
                                        textoVolver: pestana === 1 ? "Alarmas" : "Volver" })
     }
-    function abrirHistoricos(n) {
-        irA(2)
-        if (pila.currentItem) pila.currentItem.numero = n
-    }
     function volver() { if (pila.depth > 1) pila.pop() }
     
     //Reducción de tamaño en proporción 
@@ -67,34 +63,48 @@ ApplicationWindow {
                 spacing: 12
                 Text { text: "Invernaderos"; font.pixelSize: 28; font.weight: Font.Bold; color: Estilo.texto }
                 Item { implicitWidth: 12 }
-                BotonIHM { text: "Panel"; tipo: ventana.pestana === 0 ? "primario" : "secundario"; onClicked: ventana.irA(0) }
-                BotonIHM { text: "Históricos y programación"; tipo: ventana.pestana === 2 ? "primario" : "secundario"; onClicked: ventana.irA(2) }
-                BotonIHM {
-                    text: supervisor.alarmas.activas > 0 ? "Alarmas · " + supervisor.alarmas.activas : "Alarmas"
-                    tipo: ventana.pestana === 1 ? "primario" : (supervisor.alarmas.criticaSinReconocer ? "alarma" : "secundario")
-                    onClicked: ventana.irA(1)
+                // La misma barra que en el panel, en horizontal
+                BarraNavegacion {
+                    horizontal: true
+                    Layout.fillHeight: true
+                    Layout.bottomMargin: 1
+                    actual: ventana.pestana
+                    destinos: [
+                        { texto: "Panel", icono: "panel", indice: 0 },
+                        { texto: "Alarmas", icono: "alarmas", indice: 1 },
+                        { texto: "Históricos y programación", icono: "historicos", indice: 2 }
+                    ]
+                    onSeleccionada: (indice) => ventana.irA(indice)
                 }
                 Item { Layout.fillWidth: true }
                 Text { text: supervisor.usuario; font.pixelSize: Estilo.fuenteEtiqueta; font.weight: Font.DemiBold; color: Estilo.texto }
-                BotonIHM { text: "Salir"; implicitHeight: 48; onClicked: supervisor.salir() }
+                BotonSalir {}
                 Item { implicitWidth: 12 }
                 Text { text: supervisor.exteriorTexto; font.pixelSize: Estilo.fuenteEtiqueta; color: Estilo.texto2 }
                 Text { text: supervisor.horaTexto; font.pixelSize: 22; font.weight: Font.DemiBold; color: Estilo.texto2 }
             }
         }
 
-        StackView {
-            id: pila
+        RowLayout {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            initialItem: compPanel
-        }
+            spacing: 0
 
-        BarraNavegacion {
-            visible: !esPC
-            Layout.fillWidth: true
-            actual: ventana.pestana
-            onSeleccionada: (indice) => ventana.irA(indice)
+            // Navegación del panel táctil, a la izquierda
+            BarraNavegacion {
+                visible: !esPC
+                Layout.fillHeight: true
+                actual: ventana.pestana
+                onSeleccionada: (indice) => ventana.irA(indice)
+            }
+
+            StackView {
+                id: pila
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                clip: true
+                initialItem: compPanel
+            }
         }
     }
 
@@ -154,7 +164,6 @@ ApplicationWindow {
             onVolver: ventana.volver()
             onAbrirControl: (act) => ventana.abrirControl(numero, act, "Invernadero " + numero)
             onAbrirAlarma: (id) => ventana.abrirAlarma(id)
-            onAbrirHistoricos: ventana.abrirHistoricos(numero)
         }
     }
     Component {

@@ -5,6 +5,7 @@
         <file>qml/componentes/BarraNavegacion.qml</file>
         <file>qml/componentes/BarraSuperior.qml</file>
         <file>qml/componentes/BotonIHM.qml</file>
+        <file>qml/componentes/BotonSalir.qml</file>
         <file>qml/componentes/Chevron.qml</file>
         <file>qml/componentes/ChipEstado.qml</file>
         <file>qml/componentes/DialogoConfirmacion.qml</file>
