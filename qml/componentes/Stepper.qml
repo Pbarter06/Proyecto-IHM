@@ -21,7 +21,8 @@ RowLayout {
     spacing: 8
 
     function cambiar(delta) {
-        var v = Math.round((valor + delta) * 100) / 100
+        var factor = Math.pow(10, decimales)
+        var v = Math.round((valor + delta) * factor) / factor
         v = Math.max(minimo, Math.min(maximo, v))
         if (v !== valor) stepper.modificado(v)
     }
@@ -31,7 +32,7 @@ RowLayout {
         tamanoTexto: 26
         implicitWidth: stepper.tamanoBoton
         implicitHeight: stepper.tamanoBoton
-        tipo: stepper.editable ? "secundario" : "bloqueado"
+        tipo: stepper.editable && stepper.valor > stepper.minimo ? "secundario" : "bloqueado"
         enabled: stepper.editable && stepper.valor > stepper.minimo
         onClicked: stepper.cambiar(-stepper.paso)
         autoRepeat: true
@@ -57,7 +58,7 @@ RowLayout {
         tamanoTexto: 26
         implicitWidth: stepper.tamanoBoton
         implicitHeight: stepper.tamanoBoton
-        tipo: stepper.editable ? "secundario" : "bloqueado"
+        tipo: stepper.editable && stepper.valor < stepper.maximo ? "secundario" : "bloqueado"
         enabled: stepper.editable && stepper.valor < stepper.maximo
         onClicked: stepper.cambiar(stepper.paso)
         autoRepeat: true

@@ -153,6 +153,7 @@ Rectangle {
                     ]
                     RowLayout {
                         required property var modelData
+                        readonly property var configuracion: modelData
                         Layout.fillWidth: true
                         Layout.leftMargin: 14; Layout.rightMargin: 14
                         Layout.topMargin: 4; Layout.bottomMargin: 4
@@ -161,13 +162,13 @@ Rectangle {
                             model: ["Dia", "Noche"]
                             Stepper {
                                 required property var modelData
-                                readonly property string campo: parent.modelData.c + modelData
+                                readonly property string campo: configuracion.c + modelData
                                 Layout.fillWidth: true
                                 Layout.preferredWidth: 1
                                 tamanoBoton: 48; tamanoValor: 20; anchoValor: 80
                                 valor: vista.borrador[campo] || 0
-                                minimo: parent.modelData.min; maximo: parent.modelData.max
-                                paso: parent.modelData.paso; decimales: parent.modelData.dec
+                                minimo: configuracion.min; maximo: configuracion.max
+                                paso: configuracion.paso; decimales: configuracion.dec
                                 editable: vista.editable
                                 error: vista.error(campo)
                                 onModificado: (v) => vista.poner(campo, v)
@@ -203,9 +204,9 @@ Rectangle {
                         editable: vista.editable; error: vista.error("heladaAviso")
                         onModificado: (v) => vista.poner("heladaAviso", v)
                     }
-                    Layout.preferredWidth: 1
                     Stepper {
                         Layout.fillWidth: true
+                        Layout.preferredWidth: 1
                         tamanoBoton: 48; tamanoValor: 20; anchoValor: 80
                         valor: vista.borrador.heladaCritica || 0; minimo: -2; maximo: 10; paso: 0.1; decimales: 1
                         editable: vista.editable; error: vista.error("heladaCritica")
