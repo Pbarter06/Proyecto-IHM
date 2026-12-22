@@ -1,14 +1,35 @@
 # Supervisión de invernaderos · IHM (Tema A)
 
-Aplicación de supervisión de 3 invernaderos automatizados (tomate y pimiento), hecha con
-**Qt 6 · Qt Quick (QML) + lógica en C++**, siguiendo el «Prototipo Final» de Figma.
+Proyecto de la asignatura Interfaz Humano-Máquina (IHM), Universitat Politècnica de València.
+
+## Participantes
+
+- Paula Barona Terol
+- Finn Alai Perea Oltman
+- Ainhoa López Gómez
+
+## Descripción del proyecto
+
+Aplicación para supervisar y controlar 3 invernaderos automatizados de tomate y pimiento. Muestra de un
+vistazo el clima, la humedad del suelo y el estado de los equipos, avisa de las alarmas y explica qué
+hacer en cada una. También permite manejar los equipos a mano, consultar históricos y programar el
+clima y el riego con plantillas de cultivo.
+
+Está pensada para dos perfiles: el **operario**, que trabaja en la caseta con un panel táctil, y el
+**técnico agrónomo**, que analiza los datos y ajusta las plantillas.
+
+Está hecha con **Qt 6 · Qt Quick (QML) + lógica en C++**, a partir del «Prototipo Final» de Figma.
 
 Tiene dos versiones de la misma interfaz:
 
 | Versión | Pantalla | Navegación |
 |---|---|---|
-| Panel táctil de la caseta | 1024 × 600 | Barra fija abajo: Panel · Alarmas · Históricos · Plantillas |
-| Ordenador de la oficina | 1920 × 1080 | Barra arriba: Panel · Históricos y programación · Alarmas |
+| Panel táctil de la caseta | 1024 × 600 | Barra fija a la izquierda: Panel · Alarmas · Históricos · Plantillas |
+| Ordenador de la oficina | 1920 × 1080 | Barra arriba: Panel · Alarmas · Históricos y programación |
+
+Las dos barras son el mismo componente (`BarraNavegacion.qml`), en vertical o en horizontal: mismos iconos,
+destino actual en azul claro y contador con las alarmas activas. Así la navegación es igual en las dos
+versiones y no se confunde con los botones (consistencia, Nielsen H4).
 
 ## Requisitos
 
@@ -18,11 +39,13 @@ Tiene dos versiones de la misma interfaz:
 ## Compilar y ejecutar
 
 **Con Qt Creator (como en las prácticas):** abrir `InvernaderoIHM.pro`, elegir el kit de Qt 6 y pulsar *Ejecutar*.
+Si aparece «No executable specified», cerrar Qt Creator, borrar las carpetas `.qtcreator` y `build`, y volver a
+abrir el proyecto: esa configuración es de otro ordenador.
 
 **Desde terminal:**
 
 ```bash
-mkdir build && cd build
+mkdir -p build && cd build
 qmake6 ../InvernaderoIHM.pro     # o qmake, según la instalación
 make                             # mingw32-make / nmake en Windows
 ./InvernaderoIHM --panel         # versión panel 1024 × 600
@@ -39,12 +62,14 @@ Opciones (en Qt Creator: *Proyectos → Ejecutar → Argumentos de la línea de 
 
 ## Acceso por perfil
 
-Al abrir la aplicación (y tras pulsar «Salir») se elige el perfil:
+Al abrir la aplicación, y tras pulsar el icono de salir (una puerta con una flecha), se elige el perfil:
 
 | Perfil | Cómo entra | Qué puede hacer |
 |---|---|---|
 | Operario | Un toque, sin código | Supervisar, reconocer alarmas y control manual. Plantillas solo en consulta. |
 | Técnico agrónomo | Código de 4 cifras: **1234** | Todo lo anterior y además editar, guardar y aplicar plantillas (en el panel y en el PC). |
+
+En el PC, el código se escribe con el teclado del ordenador; en el panel, con el teclado en pantalla.
 
 Es una identificación sencilla para separar los dos perfiles de la Entrega 1 y la restricción de la
 Entrega 3 (Contenedor 6), no un sistema de seguridad. El código está en `supervisor.cpp`
@@ -71,8 +96,14 @@ En el PC se añaden las zonas, la humedad del suelo por sector y una columna con
 | No caben todas | Una línea por categoría con su cuenta, p. ej. «Sector 1 sin señal +2» |
 | Tampoco caben las categorías | Las más graves y una última línea, p. ej. «Otras alarmas +4» |
 
-En el **detalle de invernadero**, las zonas de clima (centro y perímetro) son dos tarjetas separadas y
-los 4 sectores de riego van juntos en un único recuadro, para que no se confundan (Gestalt, región común).
+En el **detalle de invernadero** hay tres columnas: clima, humedad del suelo y equipos.
+
+- **Zonas y sectores:** las zonas de clima (centro y perímetro) son dos tarjetas separadas y los 4 sectores de
+  riego van juntos en un único recuadro, para que no se confundan (Gestalt, región común).
+- **Humedad del suelo:** el fondo de cada sector es un azul más intenso cuanta más humedad hay, del 20 % al 50 %.
+  El porcentaje está siempre escrito, para no depender solo del color. El gris queda solo para «Sin señal».
+  Es un azul distinto del que marca el modo Manual.
+- **Equipos:** cada fila abre el control manual de ese equipo. Si está en Manual, se destaca en azul.
 
 ## Teclas para la demostración
 
@@ -115,9 +146,9 @@ Plantillas. En el PC, Históricos y Programación se ven a la vez, una al lado d
 | S1 QML básico + lógica en C++ | `setContextProperty("supervisor", …)`, `main.cpp`; `Image` con recurso `.qrc` en `PantallaAcceso.qml` |
 | S2 Layouts, State, Transition | Todas las vistas con `RowLayout` / `ColumnLayout` / `GridLayout`; estados y transiciones en `Programacion.qml` |
 | S3 Q_PROPERTY / NOTIFY, Q_INVOKABLE, Connections | `Supervisor`, `Simulador`; `Connections` en `Main.qml` |
-| S4 Teclado y handlers | `Shortcut` F1–F12, `TapHandler` en filas y tarjetas |
+| S4 Teclado y handlers | `Shortcut` F1–F12, `TapHandler` en filas, tarjetas y barra de navegación, `HoverHandler` en la barra del PC |
 | S5 QAbstractListModel + ListView | `AlarmaModel`, `InvernaderoModel` |
-| S6 QSortFilterProxyModel | `AlarmaFiltro` (Todos / Inv 1–3 / Histórico) |
+| S6 QSortFilterProxyModel | `AlarmaFiltro` (Todos / Inv 1–3 / Historial) |
 | S7 StackView, Dialog, Drawer | Navegación, `DialogoConfirmacion`, panel F9 |
 | S8 Formularios, validadores, StateGroup, Singleton | `Programacion.qml` (validadores, `StateGroup`), `PantallaAcceso.qml` (código con validador), `Estilo.qml` |
 
@@ -153,4 +184,5 @@ Ninguno usa recursos de terceros.
 
 El código se generó con ayuda de Claude (Anthropic) a partir del prototipo de Figma del grupo,
 y el grupo lo revisó y probó. También se usó para la imagen de fondo de la pantalla de acceso, los
-dibujos de los cultivos, la agrupación de alarmas en las tarjetas y este README.
+dibujos de los cultivos, la agrupación de alarmas en las tarjetas, los retoques de la interfaz (barra de
+navegación, vista de detalle e icono de salir) y este README.

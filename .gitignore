@@ -1,0 +1,9 @@
+.qtcreator/
+*.pro.user*
+build/
+Makefile
+.qmake.stash
+*.o
+moc_*
+qrc_*.cpp
+/InvernaderoIHM

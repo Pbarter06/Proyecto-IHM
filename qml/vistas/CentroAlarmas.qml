@@ -74,7 +74,7 @@ Item {
 
             Text {
                 visible: !vista.filtro.historico
-                text: "Las alarmas resueltas pasan a «Histórico»."
+                text: "Las alarmas resueltas pasan a «Historial»."
                 font.pixelSize: Estilo.fuenteMinima
                 color: Estilo.texto2
             }
