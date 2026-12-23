@@ -1,4 +1,4 @@
-# Supervisión de invernaderos · IHM (Tema A)
+# Supervisión de invernaderos · IHM (Opción A)
 
 Proyecto de la asignatura Interfaz Humano-Máquina (IHM), Universitat Politècnica de València.
 
@@ -10,15 +10,15 @@ Proyecto de la asignatura Interfaz Humano-Máquina (IHM), Universitat Politècni
 
 ## Descripción del proyecto
 
-Aplicación para supervisar y controlar 3 invernaderos automatizados de tomate y pimiento. Muestra de un
+Aplicación para supervisar y controlar 3 invernaderos automatizados que contienen los siguientes cultivos: tomate y pimiento. Muestra de un
 vistazo el clima, la humedad del suelo y el estado de los equipos, avisa de las alarmas y explica qué
-hacer en cada una. También permite manejar los equipos a mano, consultar históricos y programar el
-clima y el riego con plantillas de cultivo.
+hacer en cada una para su resolución. También permite manejar los equipos a mano, consultar históricos y programar el
+clima y el riego con plantillas de cultivo predeterminadas.
 
 Está pensada para dos perfiles: el **operario**, que trabaja en la caseta con un panel táctil, y el
 **técnico agrónomo**, que analiza los datos y ajusta las plantillas.
 
-Está hecha con **Qt 6 · Qt Quick (QML) + lógica en C++**, a partir del «Prototipo Final» de Figma.
+Está hecha con **Qt 6 · Qt Quick (QML) + lógica en C++**, a partir del «_Prototipo Final_» desarrollado en Figma.
 
 Tiene dos versiones de la misma interfaz:
 
@@ -38,7 +38,7 @@ versiones y no se confunde con los botones (consistencia, Nielsen H4).
 
 ## Compilar y ejecutar
 
-**Con Qt Creator (como en las prácticas):** abrir `InvernaderoIHM.pro`, elegir el kit de Qt 6 y pulsar *Ejecutar*.
+**Con Qt Creator:** abrir `InvernaderoIHM.pro`, elegir el kit de Qt 6 y pulsar *Ejecutar*.
 Si aparece «No executable specified», cerrar Qt Creator, borrar las carpetas `.qtcreator` y `build`, y volver a
 abrir el proyecto: esa configuración es de otro ordenador.
 
@@ -64,22 +64,21 @@ Opciones (en Qt Creator: *Proyectos → Ejecutar → Argumentos de la línea de 
 
 Al abrir la aplicación, y tras pulsar el icono de salir (una puerta con una flecha), se elige el perfil:
 
-| Perfil | Cómo entra | Qué puede hacer |
+| Perfil | Cómo entrar | Qué puede hacer |
 |---|---|---|
 | Operario | Un toque, sin código | Supervisar, reconocer alarmas y control manual. Plantillas solo en consulta. |
 | Técnico agrónomo | Código de 4 cifras: **1234** | Todo lo anterior y además editar, guardar y aplicar plantillas (en el panel y en el PC). |
 
 En el PC, el código se escribe con el teclado del ordenador; en el panel, con el teclado en pantalla.
 
-Es una identificación sencilla para separar los dos perfiles de la Entrega 1 y la restricción de la
-Entrega 3 (Contenedor 6), no un sistema de seguridad. El código está en `supervisor.cpp`
+Es una identificación sencilla para separar los dos perfiles. El código está en `supervisor.cpp`
 (`CodigoTecnico`). Si hay alarmas activas, la pantalla de acceso lo avisa. Cada entrada y salida
 queda registrada como evento, y al reconocer una alarma se guarda el perfil y el lugar
 (p. ej. «Operario (caseta)»).
 
 La pantalla de acceso es la única con imagen de fondo. La imagen lleva un velo que la suaviza y el
 texto va sobre un recuadro liso, para mantener el contraste. Las pantallas de supervisión usan un
-fondo neutro (ISA-101). Mientras nadie ha entrado, el resto de la interfaz no recibe toques.
+fondo neutro. Mientras nadie ha entrado, el resto de la interfaz no recibe toques.
 
 ## Panel principal y detalle de invernadero
 
@@ -173,14 +172,42 @@ concentradas en `Supervisor::procesar()` y `Supervisor::enviarAlSimulador()`.
 la fecha del ordenador, hay que cambiar la línea de `m_hora` en el constructor de `simulador.cpp` por
 la alternativa que está comentada justo debajo.
 
-## Recursos gráficos
+
+## Anexo. Fuentes consultadas, herramientas IA y recursos.
+
+### Fuentes Consultadas
+
+La fuente principal del proyecto han sido las entrevistas que se han realizado al inicio del proyecto a estudiantes de Ingeniería Agrónoma (ETSIAMN-UPV) y a usuarios habituales que gestionan invernaderos. A partir de las entrevistas solicitadas se obtuvieron las necesidades base del proyecto: avisar de una helada para la prevención de daños a los cultivos, distinción entre diferentes zonas del invernadero (zona perímetro y zona céntrica), manejo de la configuración de los equipos (modo _Manual_ o modo _Automático_) y guardar las configuraciones por cultivo y fase. 
+
+Asimismo, la información obtenida se completó a través de las siguientes fuentes también citadas en las memorias respectivas:
+
+**Información de los cultivos e invernaderos**
+
+- Heirloom: [Planificación de cultivos de invernadero para tu granja](https://heirloom.ag/es/blog/planificacion-de-cultivos-en-invernadero-para-tu-granja)
+- [Manual básico para el manejo de invernaderos (PDF)](https://drco-mag.yolasite.com/resources/MANUALBASICOPARAELMANEJODEINVERNADEROS.pdf)
+- ICL: [Guía completa del ciclo del tomate](https://icl-growingsolutions.com/latam/agriculture/knowledge-hub/guia-completo-sobre-o-ciclo-do-tomate/)
+- Haifa Group: [Planta de tomate: guía de cultivo](https://www.haifa-group.com/es/gu%C3%ADa-del-cultivo-tomate)
+
+**Aplicaciones comerciales analizadas**
+
+- [Priva Connext](https://www.priva.com/es/horticultura/soluciones/climatizadores/priva-connext)
+- [Ridder HortiMaX-Go!](https://ridder.com/es/hortimax-go)
+- [Progrés Agrónic Web](https://www.progres.es/es/agronic-web)
+
+**Información para el diseño y evaluación de las interfaces**
+
+- Nielsen Norman Group: [10 heurísticas de usabilidad](https://www.nngroup.com/articles/ten-usability-heuristics/)
+- Nielsen Norman Group: [Principio de proximidad (Gestalt)](https://www.nngroup.com/articles/gestalt-proximity/)
+- MeasuringU: [Escala de usabilidad SUS](https://measuringu.com/10-things-sus/)
+
+### Recursos gráficos
 
 - **Iconos y dibujos de los cultivos:** dibujados en QML con Canvas (`IconoNav`, `IconoEstado`, `IconoCultivo`).
 - **Imagen de fondo** (`imagenes/fondo_acceso.jpg`, 1920 × 1080): ilustración generada con Claude (Anthropic).
 
 Ninguno usa recursos de terceros.
 
-## Uso de IA
+### Herramientas IA
 
 El código se generó con ayuda de Claude (Anthropic) a partir del prototipo de Figma del grupo,
 y el grupo lo revisó y probó. También se usó para la imagen de fondo de la pantalla de acceso, los
