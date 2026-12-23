@@ -29,17 +29,12 @@ Tiene dos versiones de la misma interfaz:
 
 Las dos barras son el mismo componente (`BarraNavegacion.qml`), en vertical o en horizontal: mismos iconos,
 destino actual en azul claro y contador con las alarmas activas. Así la navegación es igual en las dos
-versiones y no se confunde con los botones (consistencia, Nielsen H4).
-
-## Requisitos
-
-- Qt 6.4 o posterior con los módulos **Qt Quick, Qt Quick Controls 2, Qt SQL (driver SQLite) y Qt Multimedia**.
-- Compilador C++17 (MinGW o MSVC en Windows, GCC/Clang en Linux y macOS).
+versiones y no se confunde con los botones.
 
 ## Compilar y ejecutar
 
 **Con Qt Creator:** abrir `InvernaderoIHM.pro`, elegir el kit de Qt 6 y pulsar *Ejecutar*.
-Si aparece «No executable specified», cerrar Qt Creator, borrar las carpetas `.qtcreator` y `build`, y volver a
+Si aparece «_No executable specified_», cerrar Qt Creator, borrar las carpetas `.qtcreator` y `build`, y volver a
 abrir el proyecto: esa configuración es de otro ordenador.
 
 **Desde terminal:**
@@ -77,8 +72,8 @@ queda registrada como evento, y al reconocer una alarma se guarda el perfil y el
 (p. ej. «Operario (caseta)»).
 
 La pantalla de acceso es la única con imagen de fondo. La imagen lleva un velo que la suaviza y el
-texto va sobre un recuadro liso, para mantener el contraste. Las pantallas de supervisión usan un
-fondo neutro. Mientras nadie ha entrado, el resto de la interfaz no recibe toques.
+texto va sobre un recuadro, para mantener el contraste. Las pantallas de supervisión usan un
+fondo neutro, ya que el código de colores se reserva para el sistema de avisos y alarmas implementados.
 
 ## Panel principal y detalle de invernadero
 
@@ -87,7 +82,7 @@ En el PC se añaden las zonas, la humedad del suelo por sector y una columna con
 
 - **Cultivo:** un dibujo de tomate o de pimiento que cambia con la plantilla aplicada. Va en gris
   porque el color se reserva para los estados.
-- **Alarmas de la tarjeta:** ordenadas de más a menos grave y, a igual gravedad, de más a menos reciente.
+- **Alarmas de la tarjeta:** ordenadas de más a menos grave y, en el caso de igual gravedad, de más a menos reciente.
 
 | Situación | Qué se muestra |
 |---|---|
@@ -95,14 +90,14 @@ En el PC se añaden las zonas, la humedad del suelo por sector y una columna con
 | No caben todas | Una línea por categoría con su cuenta, p. ej. «Sector 1 sin señal +2» |
 | Tampoco caben las categorías | Las más graves y una última línea, p. ej. «Otras alarmas +4» |
 
-En el **detalle de invernadero** hay tres columnas: clima, humedad del suelo y equipos.
+EN el caso de acceder a la pantalla de **detalle de invernadero** hay tres columnas: clima, humedad del suelo y equipos.
 
 - **Zonas y sectores:** las zonas de clima (centro y perímetro) son dos tarjetas separadas y los 4 sectores de
-  riego van juntos en un único recuadro, para que no se confundan (Gestalt, región común).
+  riego van juntos en un único recuadro, para que no se confundan .
 - **Humedad del suelo:** el fondo de cada sector es un azul más intenso cuanta más humedad hay, del 20 % al 50 %.
-  El porcentaje está siempre escrito, para no depender solo del color. El gris queda solo para «Sin señal».
+  El porcentaje está siempre escrito, para no depender solo del color. El gris queda solo para «_Sin señal_».
   Es un azul distinto del que marca el modo Manual.
-- **Equipos:** cada fila abre el control manual de ese equipo. Si está en Manual, se destaca en azul.
+- **Equipos:** cada fila abre el control manual de ese equipo. Si está en _Manual_, se destaca en azul.
 
 ## Teclas para la demostración
 
@@ -160,12 +155,8 @@ En la carpeta de datos de la aplicación (`QStandardPaths::AppDataLocation`):
 
 ## Simulador
 
-El enunciado indica que el profesor entrega una clase C++ con el simulador. Como no la
-teníamos, `simulador.h/.cpp` es un **sustituto** con la misma idea (propiedades, señales y
-métodos para provocar fallos). Para usar el oficial: añadir sus ficheros al `.pro`, crear el
-objeto en `main.cpp` en lugar de `Simulador` y adaptar las llamadas de `supervisor.cpp`
-(lecturas `temperatura()`, `humedadSuelo()`… y órdenes `ordenar…()`), que están
-concentradas en `Supervisor::procesar()` y `Supervisor::enviarAlSimulador()`.
+`simulador.h/.cpp` actúa como un **sustituto** al simulador. Dichos ficheros cuentan con: propiedades, señales y
+métodos para provocar fallos.
 
 **Fecha simulada:** la simulación empieza siempre el 14/12/2026 a las 07:25. Al arrancar se calculan
 24 h de golpe para tener histórico, así que la aplicación se abre el 15/12/2026 a las 07:25. Para usar
@@ -178,6 +169,8 @@ la alternativa que está comentada justo debajo.
 ### Fuentes Consultadas
 
 La fuente principal del proyecto han sido las entrevistas que se han realizado al inicio del proyecto a estudiantes de Ingeniería Agrónoma (ETSIAMN-UPV) y a usuarios habituales que gestionan invernaderos. A partir de las entrevistas solicitadas se obtuvieron las necesidades base del proyecto: avisar de una helada para la prevención de daños a los cultivos, distinción entre diferentes zonas del invernadero (zona perímetro y zona céntrica), manejo de la configuración de los equipos (modo _Manual_ o modo _Automático_) y guardar las configuraciones por cultivo y fase. 
+
+Por otra parte, se solicitó realizar una visita al _Jardí Botànic de València_ con el objetivo de obtener más información sobre las interfaces integradas en los invernaderos y realizar entrevistas a los operarios como base para la comprensión de los problemas con los que se topan diariamente.
 
 Asimismo, la información obtenida se completó a través de las siguientes fuentes también citadas en las memorias respectivas:
 
@@ -194,12 +187,6 @@ Asimismo, la información obtenida se completó a través de las siguientes fuen
 - [Ridder HortiMaX-Go!](https://ridder.com/es/hortimax-go)
 - [Progrés Agrónic Web](https://www.progres.es/es/agronic-web)
 
-**Información para el diseño y evaluación de las interfaces**
-
-- Nielsen Norman Group: [10 heurísticas de usabilidad](https://www.nngroup.com/articles/ten-usability-heuristics/)
-- Nielsen Norman Group: [Principio de proximidad (Gestalt)](https://www.nngroup.com/articles/gestalt-proximity/)
-- MeasuringU: [Escala de usabilidad SUS](https://measuringu.com/10-things-sus/)
-
 ### Recursos gráficos
 
 - **Iconos y dibujos de los cultivos:** dibujados en QML con Canvas (`IconoNav`, `IconoEstado`, `IconoCultivo`).
@@ -211,5 +198,6 @@ Ninguno usa recursos de terceros.
 
 El código se generó con ayuda de Claude (Anthropic) a partir del prototipo de Figma del grupo,
 y el grupo lo revisó y probó. También se usó para la imagen de fondo de la pantalla de acceso, los
-dibujos de los cultivos, la agrupación de alarmas en las tarjetas, los retoques de la interfaz (barra de
-navegación, vista de detalle e icono de salir) y este README.
+dibujos de los cultivos, la agrupación de alarmas en las tarjetas y este README. 
+
+Cabe destacar que su uso se ha limitado a tareas para la mejora del trabajo, apoyo y resolución de dudas relacionadas con la agricultura y gestión de invernaderos. 
